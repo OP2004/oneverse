@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneVerse AI — One Platform. Every Opportunity.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --red:#E53935;--red2:#FF5252;--red3:#B71C1C;--red-glow:rgba(229,57,53,0.18);
+  --bg:#0D1117;--bg2:#161B22;--bg3:#21262D;--bg4:#2D333B;
+  --border:#30363D;--border2:#484F58;
+  --text:#E6EDF3;--text2:#8B949E;--text3:#C9D1D9;--white:#F0F6FC;
+  --green:#3FB950;--blue:#58A6FF;--amber:#D29922;--purple:#BC8CFF;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* CANVAS */
+#particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(13,17,23,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .3s;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-0.5px;cursor:pointer;text-decoration:none;color:var(--text);}
+.logo-badge{width:32px;height:32px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:16px;flex-shrink:0;}
+.logo span{color:var(--red2);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-link{font-size:13px;color:var(--text2);cursor:pointer;padding:4px 0;border:none;background:none;font-family:'Inter',sans-serif;transition:color .2s;}
+.nav-link:hover,.nav-link.active{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.notif-wrap{position:relative;}
+.notif-btn{width:36px;height:36px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;}
+.notif-btn:hover{background:var(--bg3);border-color:var(--border2);}
+.notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid var(--bg);}
+.btn{padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;border:none;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text3);}
+.btn-ghost:hover{background:var(--bg3);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-red:hover{background:var(--red2);transform:translateY(-1px);box-shadow:0 6px 20px var(--red-glow);}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 0;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid rgba(229,57,53,.35);border-radius:100px;font-size:12px;font-weight:600;color:var(--red2);background:rgba(229,57,53,.07);margin-bottom:2rem;animation:fadeUp .7s ease .1s both;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--red2);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(42px,7vw,82px);font-weight:900;line-height:1.03;letter-spacing:-2.5px;animation:fadeUp .7s ease .2s both;}
+.hero h1 .accent{background:linear-gradient(120deg,var(--red),var(--red2),#FF8A80);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:18px;color:var(--text2);max-width:600px;margin:1.5rem auto 0;line-height:1.75;animation:fadeUp .7s ease .3s both;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;animation:fadeUp .7s ease .4s both;}
+.cta-main{padding:14px 32px;border-radius:10px;font-size:16px;font-weight:700;background:var(--red);color:#fff;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .2s;}
+.cta-main:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 12px 35px var(--red-glow);}
+.cta-ghost{padding:14px 32px;border-radius:10px;font-size:16px;background:transparent;border:1px solid var(--border2);color:var(--text3);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.cta-ghost:hover{background:var(--bg2);}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s ease .5s both;}
+.stat-item{text-align:center;}
+.stat-num{font-size:32px;font-weight:900;color:var(--white);letter-spacing:-1px;}
+.stat-num span{color:var(--red2);}
+.stat-label{font-size:12px;color:var(--text2);margin-top:3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.section{position:relative;z-index:1;padding:6rem 2rem;max-width:1140px;margin:0 auto;}
+.section-center{text-align:center;}
+.section-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--red2);margin-bottom:.75rem;}
+.section-title{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-1.2px;color:var(--white);line-height:1.1;margin-bottom:.8rem;}
+.section-sub{font-size:16px;color:var(--text2);line-height:1.75;max-width:540px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+
+/* PLATFORM TILES */
+.tiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:3rem;}
+.tile{background:var(--bg2);padding:1.5rem 1.1rem;cursor:pointer;transition:background .2s;position:relative;display:flex;flex-direction:column;gap:9px;}
+.tile:hover{background:var(--bg3);}
+.tile-icon{font-size:24px;}
+.tile-name{font-size:13px;font-weight:700;color:var(--text3);}
+.tile-desc{font-size:11px;color:var(--text2);line-height:1.5;}
+.tile-badge{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;}
+.badge-hot{background:rgba(229,57,53,.15);color:var(--red2);}
+.badge-new{background:rgba(63,185,80,.12);color:var(--green);}
+
+/* OPPORTUNITY */
+.opp-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2.5rem 0 0;}
+.opp-count-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;}
+.opp-count-num{font-size:32px;font-weight:900;color:var(--red2);}
+.opp-count-label{font-size:11px;color:var(--text2);margin-top:4px;}
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1.5rem;}
+.opp-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;cursor:pointer;transition:all .2s;}
+.opp-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.opp-card.featured{border-color:rgba(229,57,53,.3);background:linear-gradient(135deg,rgba(229,57,53,.05),var(--bg2));}
+.opp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;}
+.opp-type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);}
+.match-pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;background:rgba(63,185,80,.12);color:var(--green);}
+.opp-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:5px;}
+.opp-meta{font-size:12px;color:var(--text2);margin-bottom:10px;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{font-size:11px;padding:3px 7px;border-radius:4px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+
+/* JOBS */
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.filter-btn{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);transition:all .2s;font-family:'Inter',sans-serif;}
+.filter-btn:hover,.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff;}
+.jobs-list{display:flex;flex-direction:column;gap:10px;}
+.job-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.4rem;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;}
+.job-card:hover{border-color:var(--border2);background:var(--bg3);}
+.company-logo{width:44px;height:44px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.job-info{flex:1;}
+.job-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.job-meta-text{font-size:12px;color:var(--text2);}
+.job-right{text-align:right;flex-shrink:0;}
+.job-salary{font-size:13px;font-weight:700;color:var(--text3);}
+.job-badge{font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;background:rgba(63,185,80,.1);color:var(--green);display:inline-block;margin-top:4px;}
+
+/* FREELANCE */
+.free-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:2rem;}
+.free-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px;}
+.free-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.free-header{display:flex;justify-content:space-between;align-items:flex-start;}
+.free-budget{font-size:17px;font-weight:800;color:var(--green);}
+.free-duration{font-size:11px;color:var(--text2);}
+.free-title{font-size:14px;font-weight:700;color:var(--white);}
+.free-desc{font-size:12px;color:var(--text2);line-height:1.65;}
+.free-footer{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+.free-proposals{font-size:11px;color:var(--text2);}
+.apply-btn{padding:5px 12px;background:var(--red);border:none;border-radius:5px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;}
+.apply-btn:hover{background:var(--red2);}
+
+/* LEARNING */
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:2rem;}
+.course-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.course-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.course-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.course-body{padding:1rem;}
+.course-title{font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.course-meta-text{font-size:11px;color:var(--text2);margin-bottom:8px;}
+.prog-bar{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--red2);border-radius:2px;}
+.prog-label{font-size:10px;color:var(--text2);margin-top:4px;}
+.stars{color:var(--amber);font-size:11px;margin-top:5px;}
+
+/* STARTUPS */
+.startup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:2rem;}
+.startup-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;cursor:pointer;transition:all .2s;}
+.startup-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.startup-head{display:flex;gap:12px;align-items:center;margin-bottom:1rem;}
+.startup-icon{width:46px;height:46px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.startup-name{font-size:15px;font-weight:700;color:var(--white);}
+.startup-stage{font-size:11px;color:var(--text2);}
+.startup-desc{font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.startup-row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border);font-size:12px;}
+.sk{color:var(--text2);}
+.sv{color:var(--text3);font-weight:600;}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start;}
+.skill-list{display:flex;flex-direction:column;gap:14px;}
+.skill-item{display:flex;align-items:center;gap:10px;}
+.skill-name{font-size:13px;color:var(--text3);width:155px;flex-shrink:0;}
+.skill-track{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.skill-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red3),var(--red),var(--red2));width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1);}
+.skill-pct{font-size:12px;font-weight:700;color:var(--text2);width:35px;text-align:right;}
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rank-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;}
+.rank-box.red-border{border-color:rgba(229,57,53,.35);}
+.rank-num{font-size:34px;font-weight:900;color:var(--red2);letter-spacing:-1px;}
+.rank-sub{font-size:11px;color:var(--text2);margin-top:4px;}
+.ai-rec-box{margin-top:10px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;}
+.ai-rec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:.75rem;}
+.ai-rec-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:12px;color:var(--text3);}
+.ai-rec-item span:first-child{color:var(--red2);flex-shrink:0;}
+
+/* AI ASSISTANT */
+.ai-window{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:2.5rem;}
+.ai-topbar{display:flex;align-items:center;gap:10px;padding:.9rem 1.25rem;background:var(--bg3);border-bottom:1px solid var(--border);}
+.ai-pulsedot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;flex-shrink:0;}
+.ai-info{flex:1;}
+.ai-name{font-size:13px;font-weight:700;color:var(--text3);}
+.ai-online{font-size:11px;color:var(--green);}
+.chat-body{padding:1.25rem;display:flex;flex-direction:column;gap:13px;min-height:200px;max-height:420px;overflow-y:auto;}
+.msg-ai{display:flex;gap:10px;align-items:flex-start;}
+.msg-ai-av{width:30px;height:30px;border-radius:50%;background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--red2);flex-shrink:0;margin-top:2px;}
+.msg-ai-text{background:var(--bg3);border:1px solid var(--border);border-radius:2px 10px 10px 10px;padding:10px 14px;font-size:13px;line-height:1.65;color:var(--text3);flex:1;}
+.msg-user{display:flex;justify-content:flex-end;}
+.msg-user-text{background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.2);border-radius:10px 2px 10px 10px;padding:10px 14px;font-size:13px;line-height:1.65;color:var(--text);max-width:85%;}
+.chat-input-row{display:flex;gap:8px;padding:.85rem 1.25rem;border-top:1px solid var(--border);background:var(--bg3);}
+.chat-inp{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--text);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;}
+.chat-inp:focus{border-color:rgba(229,57,53,.35);}
+.chat-send{padding:9px 18px;background:var(--red);border:none;border-radius:7px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;}
+.chat-send:hover{background:var(--red2);}
+.typing-dots{display:inline-flex;gap:3px;align-items:center;}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--text2);animation:bounce 1.1s infinite;}
+.tdot:nth-child(2){animation-delay:.18s;}
+.tdot:nth-child(3){animation-delay:.36s;}
+@keyframes bounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-5px)}}
+
+/* NETWORKING */
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:2rem;}
+.person-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;cursor:pointer;transition:all .2s;}
+.person-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.person-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff;}
+.person-name{font-size:13px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.person-role{font-size:11px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+.connect-btn{width:100%;padding:6px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text3);transition:all .2s;font-family:'Inter',sans-serif;}
+.connect-btn:hover,.connect-btn.connected{background:var(--red);border-color:var(--red);color:#fff;}
+
+/* RESUME BUILDER */
+.resume-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem;}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.form-label{font-size:12px;font-weight:600;color:var(--text2);}
+.form-input{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--text);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;width:100%;}
+.form-input:focus{border-color:rgba(229,57,53,.4);}
+textarea.form-input{resize:vertical;min-height:80px;}
+.resume-preview{background:#fff;border-radius:10px;padding:1.5rem;color:#1a1a1a;min-height:380px;}
+.rv-name{font-size:22px;font-weight:900;color:#0D1117;letter-spacing:-.5px;}
+.rv-role-text{font-size:13px;color:var(--red);font-weight:600;margin-bottom:5px;}
+.rv-contact{font-size:11px;color:#555;margin-bottom:10px;}
+.rv-section-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#0D1117;border-bottom:1.5px solid #0D1117;padding-bottom:2px;margin:10px 0 6px;}
+.rv-item-title{font-size:12px;font-weight:700;color:#1a1a1a;}
+.rv-item-sub{font-size:10px;color:#777;margin-bottom:3px;}
+.rv-item-body{font-size:11px;color:#444;line-height:1.6;}
+
+/* KANBAN */
+.kanban-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2rem;}
+.kanban-col{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;}
+.kanban-col-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.kanban-col-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);}
+.kanban-count{font-size:11px;font-weight:700;width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:var(--bg3);color:var(--text2);}
+.k-card{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:.9rem;margin-bottom:8px;cursor:pointer;transition:border-color .2s;}
+.k-card:hover{border-color:var(--border2);}
+.k-card-title{font-size:12px;font-weight:700;color:var(--text3);margin-bottom:5px;}
+.priority-tag{font-size:10px;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:6px;font-weight:600;}
+.p-high{background:rgba(229,57,53,.15);color:var(--red2);}
+.p-med{background:rgba(210,153,34,.15);color:var(--amber);}
+.p-low{background:rgba(63,185,80,.12);color:var(--green);}
+.k-card-footer{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);}
+
+/* INTERVIEW */
+.interview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:2rem;}
+.interview-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;cursor:pointer;transition:all .2s;text-align:center;}
+.interview-card:hover{border-color:rgba(229,57,53,.4);background:rgba(229,57,53,.04);}
+.int-icon{font-size:38px;margin-bottom:12px;}
+.int-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.int-desc{font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:10px;}
+.int-count{font-size:11px;font-weight:700;color:var(--text2);}
+
+/* RECRUITER */
+.recruiter-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2rem 0;}
+.metric-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;}
+.metric-num{font-size:30px;font-weight:900;color:var(--white);letter-spacing:-1px;}
+.metric-label{font-size:12px;color:var(--text2);margin-top:4px;}
+.metric-delta{font-size:11px;font-weight:700;margin-top:5px;}
+.delta-up{color:var(--green);}
+.delta-down{color:var(--red2);}
+.candidates-table{width:100%;border-collapse:collapse;}
+.candidates-table th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);padding:8px 12px;border-bottom:1px solid var(--border);}
+.candidates-table td{padding:11px 12px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text3);}
+.candidates-table tr{cursor:pointer;transition:background .15s;}
+.candidates-table tr:hover td{background:var(--bg2);}
+.cname{font-weight:700;color:var(--white);}
+.ai-score-badge{font-size:12px;font-weight:700;color:var(--purple);}
+
+/* INVESTOR */
+.investor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:2rem;}
+.inv-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;cursor:pointer;transition:all .2s;}
+.inv-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.inv-head{display:flex;gap:12px;align-items:center;margin-bottom:1rem;}
+.inv-logo{width:44px;height:44px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.inv-name{font-size:14px;font-weight:700;color:var(--white);}
+.inv-sector{font-size:11px;color:var(--text2);}
+.inv-pitch{font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:12px;}
+.inv-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.inv-stat{background:var(--bg3);border-radius:6px;padding:8px;text-align:center;}
+.inv-stat-num{font-size:14px;font-weight:800;color:var(--white);}
+.inv-stat-label{font-size:10px;color:var(--text2);}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:2.5rem;}
+.testi-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;}
+.testi-stars{color:var(--amber);font-size:13px;margin-bottom:.85rem;}
+.testi-text{font-size:14px;color:var(--text3);line-height:1.75;margin-bottom:1rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+.testi-name{font-size:13px;font-weight:700;color:var(--white);}
+.testi-role{font-size:11px;color:var(--text2);}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:2.5rem;}
+.plan-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:all .2s;}
+.plan-card:hover{border-color:var(--border2);}
+.plan-card.best{border-color:var(--red);background:linear-gradient(155deg,rgba(229,57,53,.06),var(--bg2));}
+.plan-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:.4rem;}
+.plan-price{font-size:40px;font-weight:900;color:var(--white);letter-spacing:-1.5px;line-height:1;}
+.plan-price small{font-size:14px;font-weight:400;color:var(--text2);}
+.plan-tagline{font-size:13px;color:var(--text2);margin:.6rem 0 1.2rem;line-height:1.6;}
+.plan-features{display:flex;flex-direction:column;gap:7px;margin-bottom:1.4rem;}
+.plan-feat{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--text3);}
+.feat-check{color:var(--green);flex-shrink:0;margin-top:1px;}
+.feat-x{color:var(--border2);flex-shrink:0;margin-top:1px;}
+.plan-btn{width:100%;padding:11px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;}
+.plan-btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text3);}
+.plan-btn-ghost:hover{background:var(--bg3);}
+.plan-btn-red{background:var(--red);border:none;color:#fff;}
+.plan-btn-red:hover{background:var(--red2);box-shadow:0 6px 22px var(--red-glow);}
+
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3.5rem 2rem 2rem;max-width:1140px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+.footer-brand-desc{font-size:13px;color:var(--text2);line-height:1.75;max-width:280px;margin-top:.85rem;}
+.footer-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:1rem;}
+.footer-link{display:block;font-size:13px;color:var(--text2);cursor:pointer;padding:4px 0;transition:color .2s;text-decoration:none;}
+.footer-link:hover{color:var(--text3);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:1.5rem;font-size:12px;color:var(--text2);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.shown{opacity:1;transform:none;}
+
+/* NOTIFICATION PANEL */
+.notif-panel{position:fixed;top:68px;right:1rem;z-index:1100;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;width:320px;max-height:400px;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .2s;}
+.notif-panel.open{opacity:1;pointer-events:all;transform:none;}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:1;}
+.notif-head-title{font-size:13px;font-weight:700;color:var(--white);}
+.notif-clear{font-size:11px;color:var(--red2);cursor:pointer;}
+.notif-item{display:flex;align-items:flex-start;gap:10px;padding:.85rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.notif-item:hover{background:var(--bg3);}
+.notif-item.unread{background:rgba(229,57,53,.04);}
+.notif-ico{font-size:18px;flex-shrink:0;}
+.notif-body{flex:1;}
+.notif-text{font-size:12px;color:var(--text3);line-height:1.5;}
+.notif-time{font-size:10px;color:var(--text2);margin-top:2px;}
+.notif-unread-dot{width:6px;height:6px;border-radius:50%;background:var(--red2);margin-top:5px;flex-shrink:0;}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);display:flex;align-items:flex-start;justify-content:center;padding:2rem;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:680px;position:relative;transform:translateY(16px);transition:transform .25s;margin:auto;}
+.modal-overlay.open .modal{transform:none;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--bg3);border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:background .2s;z-index:10;}
+.modal-close:hover{background:var(--bg4);}
+.modal-header{padding:1.75rem 1.75rem 1.25rem;border-bottom:1px solid var(--border);}
+.modal-title{font-size:20px;font-weight:800;color:var(--white);margin-bottom:.3rem;}
+.modal-sub{font-size:13px;color:var(--text2);}
+.modal-body{padding:1.75rem;}
+.modal-footer{padding:1.25rem 1.75rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
+
+/* AUTH MODAL */
+.modal-tabs{display:flex;background:var(--bg3);border-radius:8px;padding:3px;margin-bottom:1.25rem;}
+.modal-tab{flex:1;padding:7px;text-align:center;font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;color:var(--text2);transition:all .2s;}
+.modal-tab.active{background:var(--red);color:#fff;}
+.m-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;width:100%;transition:border-color .2s;margin-bottom:10px;}
+.m-input:focus{border-color:rgba(229,57,53,.4);}
+.social-row{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text3);font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;font-family:'Inter',sans-serif;}
+.social-btn:hover{background:var(--bg3);}
+.or-div{display:flex;align-items:center;gap:10px;color:var(--text2);font-size:12px;margin:8px 0;}
+.or-div::before,.or-div::after{content:'';flex:1;height:1px;background:var(--border);}
+.role-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;}
+.role-pill{padding:12px 8px;border:1px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;transition:all .2s;font-size:12px;font-weight:600;color:var(--text2);}
+.role-pill:hover,.role-pill.selected{border-color:var(--red);color:var(--red2);background:rgba(229,57,53,.07);}
+.role-ico{font-size:22px;margin-bottom:6px;}
+.auth-btn{width:100%;padding:12px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;border:none;background:var(--red);color:#fff;transition:all .2s;margin-top:4px;}
+.auth-btn:hover{background:var(--red2);}
+
+/* JOB DETAIL MODAL */
+.job-detail-section{margin-bottom:1.25rem;}
+.job-detail-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:.5rem;}
+.job-detail-text{font-size:13px;color:var(--text3);line-height:1.75;}
+.job-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem;}
+.jmg-item{background:var(--bg3);border-radius:8px;padding:.9rem;text-align:center;}
+.jmg-val{font-size:15px;font-weight:700;color:var(--white);}
+.jmg-label{font-size:11px;color:var(--text2);margin-top:3px;}
+.req-list{display:flex;flex-direction:column;gap:6px;}
+.req-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text3);}
+.req-dot{color:var(--red2);flex-shrink:0;margin-top:2px;}
+
+/* FREELANCE DETAIL */
+.milestone-list{display:flex;flex-direction:column;gap:8px;margin-top:.75rem;}
+.milestone-item{background:var(--bg3);border-radius:8px;padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;}
+.ms-title{font-size:13px;font-weight:600;color:var(--text3);}
+.ms-amount{font-size:13px;font-weight:700;color:var(--green);}
+.ms-duration{font-size:11px;color:var(--text2);}
+
+/* COURSE DETAIL */
+.syllabus-list{display:flex;flex-direction:column;gap:6px;}
+.syllabus-item{display:flex;align-items:center;gap:10px;background:var(--bg3);border-radius:7px;padding:.75rem 1rem;font-size:13px;color:var(--text3);}
+.syl-num{font-size:11px;font-weight:700;color:var(--text2);width:24px;flex-shrink:0;}
+.syl-check{color:var(--green);flex-shrink:0;}
+.syl-lock{color:var(--text2);flex-shrink:0;font-size:12px;}
+
+/* STARTUP DETAIL */
+.team-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:.75rem;}
+.team-member{background:var(--bg3);border-radius:8px;padding:.85rem;text-align:center;}
+.team-av{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;}
+.team-name{font-size:12px;font-weight:700;color:var(--text3);}
+.team-role{font-size:10px;color:var(--text2);}
+
+/* PERSON MODAL */
+.profile-header{display:flex;gap:1.25rem;align-items:flex-start;margin-bottom:1.25rem;}
+.profile-av-lg{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:#fff;flex-shrink:0;}
+.profile-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.profile-badge{font-size:11px;padding:3px 8px;border-radius:4px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem;}
+.prof-stat{background:var(--bg3);border-radius:8px;padding:.85rem;text-align:center;}
+.prof-stat-num{font-size:18px;font-weight:800;color:var(--white);}
+.prof-stat-label{font-size:10px;color:var(--text2);margin-top:3px;}
+
+/* INTERVIEW SIMULATOR */
+.sim-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 1.25rem;background:var(--bg3);border-bottom:1px solid var(--border);}
+.sim-progress{height:3px;background:var(--bg3);}
+.sim-progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+.sim-stage-bar{padding:9px 1.25rem;background:rgba(229,57,53,.06);border-bottom:1px solid rgba(229,57,53,.2);display:flex;align-items:center;gap:8px;}
+.sim-stage-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--red2);}
+.sim-stage-dots{display:flex;gap:5px;margin-left:auto;}
+.sdot{width:20px;height:4px;border-radius:2px;background:var(--border2);}
+.sdot.done{background:var(--red);}
+.sdot.active{background:rgba(229,57,53,.55);}
+.sim-body{padding:1.25rem;min-height:200px;max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.sim-bubble-ai{display:flex;gap:10px;align-items:flex-start;}
+.sim-ai-av{width:30px;height:30px;border-radius:50%;background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.25);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--red2);flex-shrink:0;margin-top:2px;}
+.sim-ai-text{background:var(--bg3);border:1px solid var(--border);border-radius:2px 10px 10px 10px;padding:10px 13px;font-size:13px;line-height:1.65;color:var(--text3);flex:1;}
+.sim-bubble-user{display:flex;justify-content:flex-end;}
+.sim-user-text{background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.2);border-radius:10px 2px 10px 10px;padding:10px 13px;font-size:13px;line-height:1.65;color:var(--text);max-width:88%;}
+.sim-feedback{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;}
+.fb-head{display:flex;justify-content:space-between;margin-bottom:.6rem;}
+.fb-tag{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;}
+.fb-score{font-size:13px;font-weight:700;padding:3px 9px;border-radius:100px;}
+.score-ex{background:rgba(63,185,80,.12);color:var(--green);}
+.score-good{background:rgba(210,153,34,.15);color:var(--amber);}
+.fb-strength{font-size:12px;color:var(--text3);line-height:1.6;margin-bottom:.5rem;}
+.fb-tip{font-size:12px;color:var(--text2);line-height:1.6;}
+.fb-divider{height:.5px;background:var(--border);margin:6px 0;}
+.hint-chips-row{display:flex;flex-wrap:wrap;gap:6px;padding:8px 1.25rem;}
+.hint-chip{font-size:11px;padding:5px 10px;border-radius:100px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;transition:all .15s;}
+.hint-chip:hover{border-color:rgba(229,57,53,.3);color:var(--red2);background:rgba(229,57,53,.06);}
+.sim-input-row{display:flex;gap:8px;padding:.85rem 1.25rem;border-top:1px solid var(--border);background:var(--bg3);}
+.sim-textarea{flex:1;resize:none;min-height:64px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s;}
+.sim-textarea:focus{border-color:rgba(229,57,53,.35);}
+.sim-send{padding:9px 16px;background:var(--red);border:none;border-radius:7px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;}
+.sim-send:hover{background:var(--red2);}
+.sim-skip{padding:7px 14px;background:transparent;border:1px solid var(--border2);border-radius:7px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;}
+.sim-results{padding:1.5rem 1.25rem;}
+.results-score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0;}
+.rs-card{background:var(--bg3);border-radius:8px;padding:1rem;text-align:center;}
+.rs-num{font-size:26px;font-weight:900;color:var(--white);}
+.rs-label{font-size:11px;color:var(--text2);margin-top:3px;}
+.trait-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.trait-name-text{font-size:12px;color:var(--text3);width:145px;flex-shrink:0;}
+.trait-bar-bg{flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.trait-bar-fill{height:100%;background:var(--red);border-radius:2px;transition:width 1s ease;}
+.trait-pct{font-size:11px;color:var(--text2);width:32px;text-align:right;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hero h1{letter-spacing:-1px;}
+  .opp-grid,.skills-layout,.resume-layout,.kanban-board,.recruiter-metrics,.footer-grid{grid-template-columns:1fr;}
+  .opp-counts{grid-template-columns:repeat(2,1fr);}
+  .job-meta-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-head">
+    <span class="notif-head-title">Notifications</span>
+    <span class="notif-clear" onclick="clearNotifs()">Mark all read</span>
+  </div>
+  <div class="notif-item unread"><span class="notif-ico">💼</span><div class="notif-body"><div class="notif-text"><strong>97% match found</strong> — Senior AI Engineer at OpenCore Systems</div><div class="notif-time">2 min ago</div></div><div class="notif-unread-dot"></div></div>
+  <div class="notif-item unread"><span class="notif-ico">🔗</span><div class="notif-body"><div class="notif-text"><strong>Priya Sharma</strong> accepted your connection request</div><div class="notif-time">15 min ago</div></div><div class="notif-unread-dot"></div></div>
+  <div class="notif-item unread"><span class="notif-ico">📊</span><div class="notif-body"><div class="notif-text">Your <strong>Global Rank</strong> improved — now #142 worldwide</div><div class="notif-time">1 hr ago</div></div><div class="notif-unread-dot"></div></div>
+  <div class="notif-item"><span class="notif-ico">🎓</span><div class="notif-body"><div class="notif-text">New course <strong>LLM Engineering</strong> — 94% profile match</div><div class="notif-time">3 hrs ago</div></div></div>
+  <div class="notif-item"><span class="notif-ico">⚡</span><div class="notif-body"><div class="notif-text"><strong>5 new freelance projects</strong> in your skill area</div><div class="notif-time">5 hrs ago</div></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="logo" onclick="scrollTo(0,0)">
+    <div class="logo-badge">O</div>
+    OneVerse <span>AI</span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="goTo('opportunities')">Opportunities</button>
+    <button class="nav-link" onclick="goTo('jobs')">Jobs</button>
+    <button class="nav-link" onclick="goTo('freelance')">Freelance</button>
+    <button class="nav-link" onclick="goTo('learn')">Learn</button>
+    <button class="nav-link" onclick="goTo('startups')">Startups</button>
+    <button class="nav-link" onclick="goTo('network')">Network</button>
+    <button class="nav-link" onclick="goTo('pricing')">Pricing</button>
+  </div>
+  <div class="nav-right">
+    <div class="notif-wrap">
+      <button class="notif-btn" onclick="toggleNotif()" aria-label="Notifications">🔔
+        <div class="notif-dot" id="notifDot"></div>
+      </button>
+    </div>
+    <button class="btn btn-ghost" onclick="openAuth('login')">Sign In</button>
+    <button class="btn btn-red" onclick="openAuth('signup')">Get Started</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-badge"><span class="live-dot"></span> AI-Powered Human Opportunity OS · 2.4M+ Users Worldwide</div>
+  <h1>One Platform.<br><span class="accent">Every Opportunity.</span><br>Powered by AI.</h1>
+  <p class="hero-sub">Find jobs, hire talent, learn skills, build startups, and earn money — all from one intelligent account. Replace LinkedIn, Fiverr, Coursera, GitHub + 9 more.</p>
+  <div class="hero-ctas">
+    <button class="cta-main" onclick="openAuth('signup')">Start Free — No Credit Card</button>
+    <button class="cta-ghost" onclick="goTo('opportunities')">See AI in Action →</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">2.4<span>M</span></div><div class="stat-label">Active Users</div></div>
+    <div class="stat-item"><div class="stat-num">94<span>%</span></div><div class="stat-label">AI Match Accuracy</div></div>
+    <div class="stat-item"><div class="stat-num">180<span>+</span></div><div class="stat-label">Countries</div></div>
+    <div class="stat-item"><div class="stat-num">$1.2<span>B</span></div><div class="stat-label">Paid Out</div></div>
+    <div class="stat-item"><div class="stat-num">50<span>K</span></div><div class="stat-label">Companies Hiring</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PLATFORM ═══════════════ -->
+<div class="section reveal" id="platform">
+  <div class="section-tag">Everything in one place</div>
+  <h2 class="section-title">Replace 13 platforms<br>with one account</h2>
+  <p class="section-sub">LinkedIn, Fiverr, Upwork, Coursera, Naukri, GitHub, Behance, Notion, ChatGPT, Discord, Slack — all inside OneVerse AI.</p>
+  <div class="tiles-grid">
+    <div class="tile" onclick="goTo('jobs')"><div class="tile-icon">💼</div><div class="tile-name">Job Marketplace</div><div class="tile-desc">AI-matched roles globally</div><div class="tile-badge badge-hot">HOT</div></div>
+    <div class="tile" onclick="goTo('freelance')"><div class="tile-icon">⚡</div><div class="tile-name">Freelance Hub</div><div class="tile-desc">Post, bid, hire, pay</div></div>
+    <div class="tile" onclick="goTo('learn')"><div class="tile-icon">🎓</div><div class="tile-name">Learning Hub</div><div class="tile-desc">Courses, roadmaps, certs</div></div>
+    <div class="tile" onclick="goTo('startups')"><div class="tile-icon">🚀</div><div class="tile-name">Startup Builder</div><div class="tile-desc">Teams, funding, pitches</div><div class="tile-badge badge-new">NEW</div></div>
+    <div class="tile" onclick="goTo('network')"><div class="tile-icon">🤝</div><div class="tile-name">Network</div><div class="tile-desc">Connect, chat, grow</div></div>
+    <div class="tile" onclick="goTo('resume')"><div class="tile-icon">📄</div><div class="tile-name">Resume Builder</div><div class="tile-desc">ATS-ready, PDF export</div></div>
+    <div class="tile" onclick="goTo('skills')"><div class="tile-icon">📊</div><div class="tile-name">Skill Analyzer</div><div class="tile-desc">Score + global rank</div></div>
+    <div class="tile" onclick="goTo('ai-assistant')"><div class="tile-icon">🧠</div><div class="tile-name">AI Career Coach</div><div class="tile-desc">Gaps, advice, salary intel</div></div>
+    <div class="tile" onclick="goTo('projects')"><div class="tile-icon">📋</div><div class="tile-name">Project Manager</div><div class="tile-desc">Kanban, tasks, deadlines</div></div>
+    <div class="tile" onclick="openInterviewModal('hr')"><div class="tile-icon">🎤</div><div class="tile-name">AI Interview</div><div class="tile-desc">HR, tech, voice, mock</div></div>
+    <div class="tile" onclick="goTo('recruiter')"><div class="tile-icon">🔍</div><div class="tile-name">Recruiter Tools</div><div class="tile-desc">AI ranking, analytics</div></div>
+    <div class="tile" onclick="goTo('investor')"><div class="tile-icon">💰</div><div class="tile-name">Investor Portal</div><div class="tile-desc">Discover startups, invest</div></div>
+    <div class="tile" onclick="goTo('ai-assistant')"><div class="tile-icon">💬</div><div class="tile-name">Messaging</div><div class="tile-desc">DMs, groups, voice, video</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ OPPORTUNITY ENGINE ═══════════════ -->
+<div class="section reveal" id="opportunities">
+  <div class="section-tag">AI Opportunity Engine</div>
+  <h2 class="section-title">AI finds work for you.<br>You don't search.</h2>
+  <p class="section-sub">Every morning, Verse AI scans thousands of listings and delivers curated matches based on your full profile.</p>
+  <div class="opp-counts">
+    <div class="opp-count-card"><div class="opp-count-num" id="oc1">0</div><div class="opp-count-label">Jobs Today</div></div>
+    <div class="opp-count-card"><div class="opp-count-num" id="oc2">0</div><div class="opp-count-label">Freelance Projects</div></div>
+    <div class="opp-count-card"><div class="opp-count-num" id="oc3">0</div><div class="opp-count-label">Internships</div></div>
+    <div class="opp-count-card"><div class="opp-count-num" id="oc4">0</div><div class="opp-count-label">Startup Roles</div></div>
+  </div>
+  <div class="opp-grid">
+    <div class="opp-card featured" onclick="openJobModal(0)"><div class="opp-top"><span class="opp-type">🔥 Top Match · Full-time</span><span class="match-pill">97% Match</span></div><div class="opp-title">Senior AI Engineer</div><div class="opp-meta">OpenCore Systems · Remote · $180K–$220K/yr</div><div class="tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">FastAPI</span><span class="tag">AWS</span></div></div>
+    <div class="opp-card" onclick="openFreelanceModal(0)"><div class="opp-top"><span class="opp-type">⚡ Freelance</span><span class="match-pill">93% Match</span></div><div class="opp-title">Build ML Pipeline for E-commerce</div><div class="opp-meta">DataFlow Inc. · $8,000 · 3 weeks</div><div class="tags"><span class="tag">ML</span><span class="tag">ETL</span><span class="tag">PostgreSQL</span></div></div>
+    <div class="opp-card" onclick="openJobModal(3)"><div class="opp-top"><span class="opp-type">🎓 Research Grant</span><span class="match-pill">89% Match</span></div><div class="opp-title">AI Ethics Research Fellowship</div><div class="opp-meta">Stanford HAI · $25K Stipend · 6 months</div><div class="tags"><span class="tag">Research</span><span class="tag">NLP</span><span class="tag">Ethics</span></div></div>
+    <div class="opp-card" onclick="openStartupModal(0)"><div class="opp-top"><span class="opp-type">🚀 Startup Role</span><span class="match-pill">91% Match</span></div><div class="opp-title">CTO Co-founder · HealthTech</div><div class="opp-meta">MediCore AI · 8–15% Equity · Series A</div><div class="tags"><span class="tag">Co-founder</span><span class="tag">HealthTech</span><span class="tag">AI</span></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<div class="section reveal" id="skills">
+  <div class="section-tag">AI Skill Analyzer</div>
+  <h2 class="section-title">Know exactly where<br>you stand globally.</h2>
+  <p class="section-sub">Upload your resume, GitHub, and portfolio. AI scores every skill against millions of professionals worldwide.</p>
+  <div class="skills-layout">
+    <div class="skill-list" id="skillBars">
+      <div class="skill-item"><span class="skill-name">AI Engineering</span><div class="skill-track"><div class="skill-fill" data-w="82"></div></div><span class="skill-pct">82%</span></div>
+      <div class="skill-item"><span class="skill-name">Automation</span><div class="skill-track"><div class="skill-fill" data-w="91"></div></div><span class="skill-pct">91%</span></div>
+      <div class="skill-item"><span class="skill-name">Frontend Dev</span><div class="skill-track"><div class="skill-fill" data-w="79"></div></div><span class="skill-pct">79%</span></div>
+      <div class="skill-item"><span class="skill-name">Robotics</span><div class="skill-track"><div class="skill-fill" data-w="88"></div></div><span class="skill-pct">88%</span></div>
+      <div class="skill-item"><span class="skill-name">System Design</span><div class="skill-track"><div class="skill-fill" data-w="75"></div></div><span class="skill-pct">75%</span></div>
+      <div class="skill-item"><span class="skill-name">Data Engineering</span><div class="skill-track"><div class="skill-fill" data-w="83"></div></div><span class="skill-pct">83%</span></div>
+      <div class="skill-item"><span class="skill-name">DevOps / Cloud</span><div class="skill-track"><div class="skill-fill" data-w="70"></div></div><span class="skill-pct">70%</span></div>
+    </div>
+    <div>
+      <div class="rank-grid">
+        <div class="rank-box red-border" style="grid-column:span 2"><div class="rank-num">#142</div><div class="rank-sub">Global Rank · Among 2.4M Users</div></div>
+        <div class="rank-box"><div class="rank-num">#7</div><div class="rank-sub">India Rank · AI Eng</div></div>
+        <div class="rank-box"><div class="rank-num">Top 1%</div><div class="rank-sub">Industry · ML/DL</div></div>
+      </div>
+      <div class="ai-rec-box">
+        <div class="ai-rec-title">AI Recommendations</div>
+        <div class="ai-rec-item"><span>→</span><span>Learn <strong>Kubernetes</strong> to jump 30 ranks in DevOps</span></div>
+        <div class="ai-rec-item"><span>→</span><span>Get <strong>AWS Solutions Architect</strong> cert — 94% of employers require it</span></div>
+        <div class="ai-rec-item"><span>→</span><span>Publish 2 more <strong>open source projects</strong> to boost global visibility</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ JOBS ═══════════════ -->
+<div class="section reveal" id="jobs">
+  <div class="section-tag">Job Marketplace</div>
+  <h2 class="section-title">50,000+ companies<br>hiring right now.</h2>
+  <p class="section-sub">AI pre-screens and ranks every role against your profile. One-click apply with auto-generated cover letters.</p>
+  <div class="filter-row" id="jobFilters">
+    <button class="filter-btn active" onclick="filterJobs('all',this)">All Roles</button>
+    <button class="filter-btn" onclick="filterJobs('remote',this)">Remote</button>
+    <button class="filter-btn" onclick="filterJobs('fulltime',this)">Full-time</button>
+    <button class="filter-btn" onclick="filterJobs('contract',this)">Contract</button>
+    <button class="filter-btn" onclick="filterJobs('intern',this)">Internship</button>
+    <button class="filter-btn" onclick="filterJobs('startup',this)">Startup</button>
+  </div>
+  <div class="jobs-list" id="jobsList">
+    <div class="job-card" data-type="remote fulltime" onclick="openJobModal(0)"><div class="company-logo">🔴</div><div class="job-info"><div class="job-title">Senior AI Engineer</div><div class="job-meta-text">OpenCore Systems · Remote · Posted 2h ago</div></div><div class="job-right"><div class="job-salary">$180K–$220K</div><div class="job-badge">97% Match</div></div></div>
+    <div class="job-card" data-type="fulltime" onclick="openJobModal(1)"><div class="company-logo">🟢</div><div class="job-info"><div class="job-title">ML Platform Engineer</div><div class="job-meta-text">Stripe · San Francisco · Posted 5h ago</div></div><div class="job-right"><div class="job-salary">$200K–$240K</div><div class="job-badge">94% Match</div></div></div>
+    <div class="job-card" data-type="remote contract" onclick="openJobModal(2)"><div class="company-logo">🔷</div><div class="job-info"><div class="job-title">Backend Engineer (FastAPI)</div><div class="job-meta-text">Vercel · Remote · Posted 8h ago</div></div><div class="job-right"><div class="job-salary">$130K–$160K</div><div class="job-badge">91% Match</div></div></div>
+    <div class="job-card" data-type="startup fulltime" onclick="openJobModal(3)"><div class="company-logo">🚀</div><div class="job-info"><div class="job-title">AI Research Engineer</div><div class="job-meta-text">NeuralStack · Bengaluru · Posted 1d ago</div></div><div class="job-right"><div class="job-salary">₹40L–₹60L</div><div class="job-badge">88% Match</div></div></div>
+    <div class="job-card" data-type="intern" onclick="openJobModal(4)"><div class="company-logo">⭐</div><div class="job-info"><div class="job-title">ML Research Intern</div><div class="job-meta-text">Google DeepMind · London · Posted 2d ago</div></div><div class="job-right"><div class="job-salary">£60K pro-rata</div><div class="job-badge">85% Match</div></div></div>
+    <div class="job-card" data-type="remote fulltime" onclick="openJobModal(5)"><div class="company-logo">🟠</div><div class="job-info"><div class="job-title">Staff Data Scientist</div><div class="job-meta-text">Anthropic · Remote · Posted 3d ago</div></div><div class="job-right"><div class="job-salary">$250K–$300K</div><div class="job-badge">92% Match</div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ FREELANCE ═══════════════ -->
+<div class="section reveal" id="freelance">
+  <div class="section-tag">Freelance Marketplace</div>
+  <h2 class="section-title">Earn on your terms.<br>Get paid securely.</h2>
+  <p class="section-sub">AI scopes projects automatically. Clients describe the need — AI generates requirements, timelines, and team structure.</p>
+  <div class="free-grid">
+    <div class="free-card" onclick="openFreelanceModal(0)"><div class="free-header"><span class="free-budget">$12,000</span><span class="free-duration">⏱ 4 weeks</span></div><div class="free-title">Full-stack SaaS MVP Development</div><div class="free-desc">Subscription platform with Stripe, auth, dashboard. React + FastAPI + PostgreSQL.</div><div class="tags" style="margin:4px 0"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Stripe</span></div><div class="free-footer"><span class="free-proposals">18 proposals</span><button class="apply-btn" onclick="event.stopPropagation();openFreelanceModal(0)">Apply Now</button></div></div>
+    <div class="free-card" onclick="openFreelanceModal(1)"><div class="free-header"><span class="free-budget">$5,500</span><span class="free-duration">⏱ 2 weeks</span></div><div class="free-title">AI Chatbot for Customer Support</div><div class="free-desc">LLM-powered chatbot with Zendesk integration, handles 500+ concurrent users.</div><div class="tags" style="margin:4px 0"><span class="tag">LangChain</span><span class="tag">OpenAI</span><span class="tag">Python</span></div><div class="free-footer"><span class="free-proposals">7 proposals</span><button class="apply-btn" onclick="event.stopPropagation();openFreelanceModal(1)">Apply Now</button></div></div>
+    <div class="free-card" onclick="openFreelanceModal(2)"><div class="free-header"><span class="free-budget">$3,200</span><span class="free-duration">⏱ 1 week</span></div><div class="free-title">Mobile App UI/UX Redesign</div><div class="free-desc">Fintech app redesign for 3 screens. Figma files + React Native implementation.</div><div class="tags" style="margin:4px 0"><span class="tag">Figma</span><span class="tag">React Native</span></div><div class="free-footer"><span class="free-proposals">24 proposals</span><button class="apply-btn" onclick="event.stopPropagation();openFreelanceModal(2)">Apply Now</button></div></div>
+    <div class="free-card" onclick="openFreelanceModal(3)"><div class="free-header"><span class="free-budget">$8,000</span><span class="free-duration">⏱ 3 weeks</span></div><div class="free-title">Data Pipeline + ML Deployment</div><div class="free-desc">ETL from 5 sources → feature store → real-time inference API with model serving.</div><div class="tags" style="margin:4px 0"><span class="tag">Airflow</span><span class="tag">Spark</span><span class="tag">MLflow</span></div><div class="free-footer"><span class="free-proposals">11 proposals</span><button class="apply-btn" onclick="event.stopPropagation();openFreelanceModal(3)">Apply Now</button></div></div>
+    <div class="free-card" onclick="openFreelanceModal(4)"><div class="free-header"><span class="free-budget">$2,800</span><span class="free-duration">⏱ 5 days</span></div><div class="free-title">Smart Contract + Web3 Frontend</div><div class="free-desc">Solidity NFT marketplace contract + Next.js frontend with wallet connect.</div><div class="tags" style="margin:4px 0"><span class="tag">Solidity</span><span class="tag">Next.js</span><span class="tag">Web3</span></div><div class="free-footer"><span class="free-proposals">9 proposals</span><button class="apply-btn" onclick="event.stopPropagation();openFreelanceModal(4)">Apply Now</button></div></div>
+    <div class="free-card" style="border-style:dashed;align-items:center;justify-content:center;text-align:center;cursor:pointer;" onclick="openAuth('signup')">
+      <div style="font-size:32px;margin-bottom:8px;">➕</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text2)">Post a Project</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">AI generates requirements & cost estimate</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ LEARNING ═══════════════ -->
+<div class="section reveal" id="learn">
+  <div class="section-tag">Learning Hub</div>
+  <h2 class="section-title">Learn what the market<br>actually needs.</h2>
+  <p class="section-sub">AI generates personalized learning roadmaps based on your target role, current skills, and market demand.</p>
+  <div class="filter-row" id="courseFilters">
+    <button class="filter-btn active" onclick="filterCourses('all',this)">All</button>
+    <button class="filter-btn" onclick="filterCourses('ai',this)">AI & ML</button>
+    <button class="filter-btn" onclick="filterCourses('web',this)">Web Dev</button>
+    <button class="filter-btn" onclick="filterCourses('data',this)">Data Science</button>
+    <button class="filter-btn" onclick="filterCourses('design',this)">Design</button>
+  </div>
+  <div class="learn-grid" id="courseGrid">
+    <div class="course-card" data-cat="ai" onclick="openCourseModal(0)"><div class="course-thumb" style="background:linear-gradient(135deg,#1a0808,#3d1212)">🤖</div><div class="course-body"><div class="course-title">LLM Engineering Masterclass</div><div class="course-meta-text">42 lessons · 18 hrs · Advanced</div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div><div class="prog-label">65% complete</div><div class="stars">★★★★★ <span style="color:var(--text2)">4.9 (2.1K)</span></div></div></div>
+    <div class="course-card" data-cat="web" onclick="openCourseModal(1)"><div class="course-thumb" style="background:linear-gradient(135deg,#080f1a,#12243d)">⚛️</div><div class="course-body"><div class="course-title">React 19 + Next.js 15</div><div class="course-meta-text">38 lessons · 22 hrs · Intermediate</div><div class="prog-bar"><div class="prog-fill" style="width:30%"></div></div><div class="prog-label">30% complete</div><div class="stars">★★★★★ <span style="color:var(--text2)">4.8 (5.4K)</span></div></div></div>
+    <div class="course-card" data-cat="data" onclick="openCourseModal(2)"><div class="course-thumb" style="background:linear-gradient(135deg,#08081a,#12123d)">📊</div><div class="course-body"><div class="course-title">Data Engineering with Spark</div><div class="course-meta-text">55 lessons · 30 hrs · Advanced</div><div class="prog-bar"><div class="prog-fill" style="width:0%"></div></div><div class="prog-label">Not started</div><div class="stars">★★★★☆ <span style="color:var(--text2)">4.7 (1.8K)</span></div></div></div>
+    <div class="course-card" data-cat="ai" onclick="openCourseModal(3)"><div class="course-thumb" style="background:linear-gradient(135deg,#0f0f08,#2d2d12)">🧠</div><div class="course-body"><div class="course-title">Deep Learning from Scratch</div><div class="course-meta-text">61 lessons · 35 hrs · Expert</div><div class="prog-bar"><div class="prog-fill" style="width:10%"></div></div><div class="prog-label">10% complete</div><div class="stars">★★★★★ <span style="color:var(--text2)">4.9 (3.7K)</span></div></div></div>
+    <div class="course-card" data-cat="design" onclick="openCourseModal(4)"><div class="course-thumb" style="background:linear-gradient(135deg,#150812,#3d1230)">🎨</div><div class="course-body"><div class="course-title">UI/UX Design Systems</div><div class="course-meta-text">28 lessons · 14 hrs · Beginner</div><div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div><div class="prog-label">45% complete</div><div class="stars">★★★★☆ <span style="color:var(--text2)">4.6 (4.2K)</span></div></div></div>
+    <div class="course-card" data-cat="web" onclick="openCourseModal(5)"><div class="course-thumb" style="background:linear-gradient(135deg,#0e0e0e,#242424)">🐍</div><div class="course-body"><div class="course-title">FastAPI & Microservices</div><div class="course-meta-text">32 lessons · 16 hrs · Intermediate</div><div class="prog-bar"><div class="prog-fill" style="width:0%"></div></div><div class="prog-label">Not started</div><div class="stars">★★★★★ <span style="color:var(--text2)">4.8 (2.9K)</span></div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ STARTUPS ═══════════════ -->
+<div class="section reveal" id="startups">
+  <div class="section-tag">Startup Builder</div>
+  <h2 class="section-title">Build your startup<br>from idea to funding.</h2>
+  <p class="section-sub">Find co-founders, assemble teams, generate pitch decks with AI, and connect with investors — all inside OneVerse.</p>
+  <div class="startup-grid">
+    <div class="startup-card" onclick="openStartupModal(0)"><div class="startup-head"><div class="startup-icon">🏥</div><div><div class="startup-name">MediCore AI</div><div class="startup-stage">Series A · HealthTech</div></div></div><div class="startup-desc">AI-powered diagnostic platform reducing misdiagnosis by 73%. Deployed in 40+ hospitals across India.</div><div class="startup-row"><span class="sk">Funding Raised</span><span class="sv">$2.8M</span></div><div class="startup-row"><span class="sk">Team Size</span><span class="sv">12 members</span></div><div class="startup-row"><span class="sk">Looking For</span><span class="sv">CTO, ML Engineer</span></div></div>
+    <div class="startup-card" onclick="openStartupModal(1)"><div class="startup-head"><div class="startup-icon">🌾</div><div><div class="startup-name">FarmGenius</div><div class="startup-stage">Seed · AgriTech</div></div></div><div class="startup-desc">Precision farming using drone imagery + ML to predict crop yield and optimize irrigation 40% more efficiently.</div><div class="startup-row"><span class="sk">Funding Raised</span><span class="sv">$450K</span></div><div class="startup-row"><span class="sk">Team Size</span><span class="sv">5 members</span></div><div class="startup-row"><span class="sk">Looking For</span><span class="sv">Co-founder (Tech)</span></div></div>
+    <div class="startup-card" onclick="openStartupModal(2)"><div class="startup-head"><div class="startup-icon">📚</div><div><div class="startup-name">EduVerse</div><div class="startup-stage">Pre-seed · EdTech</div></div></div><div class="startup-desc">Personalized K-12 tutoring using adaptive AI that adjusts difficulty in real-time based on student performance.</div><div class="startup-row"><span class="sk">Funding Raised</span><span class="sv">$120K</span></div><div class="startup-row"><span class="sk">Team Size</span><span class="sv">3 members</span></div><div class="startup-row"><span class="sk">Looking For</span><span class="sv">Full-stack Dev, Designer</span></div></div>
+    <div class="startup-card" style="border-style:dashed;align-items:center;justify-content:center;text-align:center;cursor:pointer;" onclick="openAuth('signup')"><div style="font-size:36px;margin-bottom:8px">🚀</div><div style="font-size:14px;font-weight:700;color:var(--text2)">List Your Startup</div><div style="font-size:12px;color:var(--text2);margin-top:4px">AI generates pitch deck + finds team</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ AI ASSISTANT ═══════════════ -->
+<div class="section reveal" id="ai-assistant">
+  <div class="section-tag">Global AI Assistant</div>
+  <h2 class="section-title">Your career co-pilot,<br>always on.</h2>
+  <p class="section-sub">Ask anything. Verse AI knows your full profile, market conditions, and your goals.</p>
+  <div class="ai-window">
+    <div class="ai-topbar">
+      <div class="ai-pulsedot"></div>
+      <div class="ai-info"><div class="ai-name">Verse AI — Your Personal Co-pilot</div><div class="ai-online">● Online · Analyzing 2.4M data points</div></div>
+      <span style="font-size:12px;color:var(--text2)">Powered by OneVerse Intelligence</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg-ai"><div class="msg-ai-av">VA</div><div class="msg-ai-text">Good morning! 👋 I found <strong>12 jobs</strong>, <strong>7 freelance projects</strong>, and <strong>3 internships</strong> matching your profile today. Your top match is <strong>97%</strong> — Senior AI Engineer at OpenCore Systems ($180K–$220K). Shall I auto-apply to the top 5?</div></div>
+      <div class="msg-user"><div class="msg-user-text">Yes, apply to top 3. Also prep me for OpenCore interview.</div></div>
+      <div class="msg-ai"><div class="msg-ai-av">VA</div><div class="msg-ai-text">Done! ✅ Applied to 3 positions. I've generated a custom prep guide for OpenCore — <strong>40 technical questions</strong> based on their last 6 months of interviews, plus a salary negotiation brief showing you can push to $220K. Want me to update your resume to highlight your LLM experience more prominently?</div></div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-inp" id="chatInp" placeholder="Ask Verse AI anything — jobs, skills, startups, learning..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">Send →</button>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ NETWORK ═══════════════ -->
+<div class="section reveal" id="network">
+  <div class="section-tag">Professional Network</div>
+  <h2 class="section-title">Connect with the people<br>who move the world.</h2>
+  <p class="section-sub">AI suggests connections based on your goals, complementary skills, and shared interests — not just job title.</p>
+  <div class="people-grid">
+    <div class="person-card" onclick="openPersonModal(0)"><div class="person-avatar" style="background:#B71C1C">PS</div><div class="person-name">Priya Sharma</div><div class="person-role">AI Research Lead · Google</div><button class="connect-btn connected">✓ Connected</button></div>
+    <div class="person-card" onclick="openPersonModal(1)"><div class="person-avatar" style="background:#0C447C">AR</div><div class="person-name">Arjun Reddy</div><div class="person-role">CTO · NeuralStack</div><button class="connect-btn" onclick="event.stopPropagation();this.classList.toggle('connected');this.textContent=this.classList.contains('connected')?'✓ Connected':'Connect'">Connect</button></div>
+    <div class="person-card" onclick="openPersonModal(2)"><div class="person-avatar" style="background:#0F6E56">SK</div><div class="person-name">Sara Kim</div><div class="person-role">VC Partner · a16z</div><button class="connect-btn" onclick="event.stopPropagation();this.classList.toggle('connected');this.textContent=this.classList.contains('connected')?'✓ Connected':'Connect'">Connect</button></div>
+    <div class="person-card" onclick="openPersonModal(3)"><div class="person-avatar" style="background:#534AB7">MK</div><div class="person-name">Mohamed Khalil</div><div class="person-role">ML Engineer · Stripe</div><button class="connect-btn" onclick="event.stopPropagation();this.classList.toggle('connected');this.textContent=this.classList.contains('connected')?'✓ Connected':'Connect'">Connect</button></div>
+    <div class="person-card" onclick="openPersonModal(4)"><div class="person-avatar" style="background:#854F0B">DG</div><div class="person-name">Divya Gupta</div><div class="person-role">Founder · EduVerse</div><button class="connect-btn" onclick="event.stopPropagation();this.classList.toggle('connected');this.textContent=this.classList.contains('connected')?'✓ Connected':'Connect'">Connect</button></div>
+    <div class="person-card" onclick="openPersonModal(5)"><div class="person-avatar" style="background:#3B6D11">RA</div><div class="person-name">Riya Anand</div><div class="person-role">Data Scientist · Meta</div><button class="connect-btn" onclick="event.stopPropagation();this.classList.toggle('connected');this.textContent=this.classList.contains('connected')?'✓ Connected':'Connect'">Connect</button></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ RESUME BUILDER ═══════════════ -->
+<div class="section reveal" id="resume">
+  <div class="section-tag">AI Resume Builder</div>
+  <h2 class="section-title">ATS-optimized resume<br>in 60 seconds.</h2>
+  <p class="section-sub">Type your details — AI rewrites everything using language that gets past ATS and impresses hiring managers.</p>
+  <div class="resume-layout">
+    <div>
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="rvName" value="Omkar Desai" oninput="updateResume()"></div>
+      <div class="form-group"><label class="form-label">Role / Title</label><input class="form-input" id="rvRole" value="Senior AI Engineer" oninput="updateResume()"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="rvEmail" value="omkar@oneverse.ai" oninput="updateResume()"></div>
+      <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="rvPhone" value="+91 98765 43210" oninput="updateResume()"></div>
+      <div class="form-group"><label class="form-label">Skills (comma separated)</label><input class="form-input" id="rvSkills" value="Python, LLMs, FastAPI, AWS, Kubernetes" oninput="updateResume()"></div>
+      <div class="form-group"><label class="form-label">Work Experience</label><textarea class="form-input" id="rvExp" oninput="updateResume()">Senior ML Engineer at DataFlow Inc (2022–2024): Built real-time inference pipeline handling 10M req/day. Reduced latency by 60%. Led team of 5 engineers.</textarea></div>
+      <div class="form-group"><label class="form-label">Education</label><input class="form-input" id="rvEdu" value="B.Tech Computer Science · IIT Bangalore · 2022 · CGPA 8.9" oninput="updateResume()"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <button class="btn btn-red" style="flex:1" onclick="alert('Downloading PDF... (integrate with backend for production)')">⬇ Export PDF</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="alert('Switch template — 12 templates available in Pro plan')">Switch Template</button>
+      </div>
+    </div>
+    <div class="resume-preview" id="resumePreview">
+      <div class="rv-name" id="pvName">Omkar Desai</div>
+      <div class="rv-role-text" id="pvRole">Senior AI Engineer</div>
+      <div class="rv-contact" id="pvContact">omkar@oneverse.ai · +91 98765 43210 · Bengaluru, India</div>
+      <div class="rv-section-title">Skills</div>
+      <div id="pvSkills" style="font-size:12px;color:#333;margin-bottom:4px">Python · LLMs · FastAPI · AWS · Kubernetes</div>
+      <div class="rv-section-title">Experience</div>
+      <div class="rv-item-title">Senior ML Engineer — DataFlow Inc</div>
+      <div class="rv-item-sub">2022–2024</div>
+      <div class="rv-item-body" id="pvExp">• Built real-time inference pipeline handling 10M req/day<br>• Reduced latency by 60% via model quantization and caching<br>• Led team of 5 engineers across 3 time zones</div>
+      <div class="rv-section-title">Education</div>
+      <div id="pvEdu" class="rv-item-body">B.Tech Computer Science · IIT Bangalore · 2022 · CGPA 8.9</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ INTERVIEW CENTER ═══════════════ -->
+<div class="section reveal" id="interview">
+  <div class="section-tag">AI Interview Center</div>
+  <h2 class="section-title">Practice until you can't<br>get it wrong.</h2>
+  <p class="section-sub">Role-specific AI interviewers powered by real company interview data. Detailed feedback after every session.</p>
+  <div class="interview-grid">
+    <div class="interview-card" onclick="openInterviewModal('hr')"><div class="int-icon">🧑‍💼</div><div class="int-title">HR Interview</div><div class="int-desc">Behavioral, culture fit, salary negotiation. Recorded + AI-analyzed with full transcript.</div><div class="int-count">45 Questions</div></div>
+    <div class="interview-card" onclick="openInterviewModal('technical')"><div class="int-icon">💻</div><div class="int-title">Technical Interview</div><div class="int-desc">DSA, system design, coding challenges. Real-time code execution + hints.</div><div class="int-count">200+ Problems</div></div>
+    <div class="interview-card" onclick="openInterviewModal('voice')"><div class="int-icon">🎙️</div><div class="int-title">Voice Interview</div><div class="int-desc">Speak your answers. AI evaluates tone, pace, confidence, and clarity in real time.</div><div class="int-count">Real-time Feedback</div></div>
+    <div class="interview-card" onclick="openInterviewModal('system')"><div class="int-icon">🏗️</div><div class="int-title">System Design</div><div class="int-desc">Design Netflix, WhatsApp, Uber. Interactive whiteboard with AI guidance.</div><div class="int-count">50 Scenarios</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PROJECT MANAGER ═══════════════ -->
+<div class="section reveal" id="projects">
+  <div class="section-tag">Project Management</div>
+  <h2 class="section-title">Run your work inside<br>the same platform.</h2>
+  <p class="section-sub">Kanban boards, task tracking, deadlines, and team collaboration. No Notion, Jira, or Trello needed.</p>
+  <div class="kanban-board">
+    <div class="kanban-col"><div class="kanban-col-header"><span class="kanban-col-title">Backlog</span><span class="kanban-count">3</span></div>
+      <div class="k-card" onclick="openTaskModal('Set up CI/CD pipeline','Medium','Dec 30','You')"><div class="k-card-title">Set up CI/CD pipeline</div><span class="priority-tag p-med">Medium</span><div class="k-card-footer"><span>⏰ Dec 30</span><span>👤 You</span></div></div>
+      <div class="k-card" onclick="openTaskModal('Write API documentation','Low','Jan 5','Team')"><div class="k-card-title">Write API documentation</div><span class="priority-tag p-low">Low</span><div class="k-card-footer"><span>⏰ Jan 5</span><span>👤 Team</span></div></div>
+      <div class="k-card" onclick="openTaskModal('Add unit tests to ML pipeline','Low','Jan 10','You')"><div class="k-card-title">Add unit tests to ML pipeline</div><span class="priority-tag p-low">Low</span><div class="k-card-footer"><span>⏰ Jan 10</span><span>👤 You</span></div></div>
+    </div>
+    <div class="kanban-col"><div class="kanban-col-header"><span class="kanban-col-title" style="color:var(--amber)">In Progress</span><span class="kanban-count" style="color:var(--amber)">2</span></div>
+      <div class="k-card" onclick="openTaskModal('LLM inference optimization','High','Dec 22','You')"><div class="k-card-title">LLM inference optimization</div><span class="priority-tag p-high">High</span><div class="k-card-footer"><span>⏰ Dec 22</span><span>👤 You</span></div></div>
+      <div class="k-card" onclick="openTaskModal('Dashboard UI redesign','Medium','Dec 24','Design')"><div class="k-card-title">Dashboard UI redesign</div><span class="priority-tag p-med">Medium</span><div class="k-card-footer"><span>⏰ Dec 24</span><span>👤 Design</span></div></div>
+    </div>
+    <div class="kanban-col"><div class="kanban-col-header"><span class="kanban-col-title" style="color:var(--blue)">Review</span><span class="kanban-count" style="color:var(--blue)">2</span></div>
+      <div class="k-card" onclick="openTaskModal('Auth service refactor','High','Dec 20','Backend')"><div class="k-card-title">Auth service refactor</div><span class="priority-tag p-high">High</span><div class="k-card-footer"><span>⏰ Dec 20</span><span>👤 Backend</span></div></div>
+      <div class="k-card" onclick="openTaskModal('PostgreSQL schema migration','Medium','Dec 21','DBA')"><div class="k-card-title">PostgreSQL schema migration</div><span class="priority-tag p-med">Medium</span><div class="k-card-footer"><span>⏰ Dec 21</span><span>👤 DBA</span></div></div>
+    </div>
+    <div class="kanban-col"><div class="kanban-col-header"><span class="kanban-col-title" style="color:var(--green)">Done ✓</span><span class="kanban-count" style="color:var(--green)">4</span></div>
+      <div class="k-card" style="opacity:.65" onclick="openTaskModal('Database schema design','Done','Dec 15','You')"><div class="k-card-title">Database schema design</div><span class="priority-tag p-low">Done</span><div class="k-card-footer"><span>✓ Dec 15</span></div></div>
+      <div class="k-card" style="opacity:.65" onclick="openTaskModal('Redis caching layer','Done','Dec 12','You')"><div class="k-card-title">Redis caching layer</div><span class="priority-tag p-low">Done</span><div class="k-card-footer"><span>✓ Dec 12</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ RECRUITER DASHBOARD ═══════════════ -->
+<div class="section reveal" id="recruiter">
+  <div class="section-tag">Recruiter Dashboard</div>
+  <h2 class="section-title">Hire faster with AI<br>candidate intelligence.</h2>
+  <p class="section-sub">AI pre-screens, ranks, and scores candidates before you even look at a resume.</p>
+  <div class="recruiter-metrics">
+    <div class="metric-card"><div class="metric-num">1,247</div><div class="metric-label">Total Applicants</div><div class="metric-delta delta-up">↑ 18% this week</div></div>
+    <div class="metric-card"><div class="metric-num">342</div><div class="metric-label">AI Shortlisted</div><div class="metric-delta delta-up">↑ Top 27%</div></div>
+    <div class="metric-card"><div class="metric-num">8.4 days</div><div class="metric-label">Avg Time to Hire</div><div class="metric-delta delta-down">↓ 3.2 days faster</div></div>
+    <div class="metric-card"><div class="metric-num">94%</div><div class="metric-label">Offer Acceptance</div><div class="metric-delta delta-up">↑ 12% vs industry</div></div>
+  </div>
+  <table class="candidates-table">
+    <thead><tr><th>Candidate</th><th>Role</th><th>AI Score</th><th>Skills Match</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr onclick="openCandidateModal(0)"><td><span class="cname">Omkar Desai</span></td><td>Senior AI Engineer</td><td><span class="ai-score-badge">⭐ 97/100</span></td><td><span style="color:var(--green)">98%</span></td><td><span style="color:var(--green);font-size:11px;font-weight:700">● Interview</span></td></tr>
+      <tr onclick="openCandidateModal(1)"><td><span class="cname">Ananya Mehta</span></td><td>ML Platform Engineer</td><td><span class="ai-score-badge">⭐ 93/100</span></td><td><span style="color:var(--green)">91%</span></td><td><span style="color:var(--amber);font-size:11px;font-weight:700">● Review</span></td></tr>
+      <tr onclick="openCandidateModal(2)"><td><span class="cname">Rahul Joshi</span></td><td>Backend Engineer</td><td><span class="ai-score-badge">⭐ 88/100</span></td><td><span style="color:var(--amber)">85%</span></td><td><span style="color:var(--blue);font-size:11px;font-weight:700">● Applied</span></td></tr>
+      <tr onclick="openCandidateModal(3)"><td><span class="cname">Fatima Al-Hassan</span></td><td>Senior AI Engineer</td><td><span class="ai-score-badge">⭐ 86/100</span></td><td><span style="color:var(--amber)">82%</span></td><td><span style="color:var(--blue);font-size:11px;font-weight:700">● Applied</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ INVESTOR ═══════════════ -->
+<div class="section reveal" id="investor">
+  <div class="section-tag">Investor Portal</div>
+  <h2 class="section-title">Discover the next<br>unicorn early.</h2>
+  <p class="section-sub">AI-curated startup deal flow. Review pitch decks, financials, and team profiles before the crowd.</p>
+  <div class="investor-grid">
+    <div class="inv-card" onclick="openStartupModal(0)"><div class="inv-head"><div class="inv-logo">🏥</div><div><div class="inv-name">MediCore AI</div><div class="inv-sector">HealthTech · Series A</div></div></div><div class="inv-pitch">AI diagnostic platform in 40+ hospitals. 73% reduction in misdiagnosis. FDA clearance pending.</div><div class="inv-stats"><div class="inv-stat"><div class="inv-stat-num">$2.8M</div><div class="inv-stat-label">Raised</div></div><div class="inv-stat"><div class="inv-stat-num">400%</div><div class="inv-stat-label">YoY Growth</div></div><div class="inv-stat"><div class="inv-stat-num">$5M</div><div class="inv-stat-label">Target Round</div></div><div class="inv-stat"><div class="inv-stat-num">12</div><div class="inv-stat-label">Team</div></div></div></div>
+    <div class="inv-card" onclick="openStartupModal(1)"><div class="inv-head"><div class="inv-logo">🌾</div><div><div class="inv-name">FarmGenius</div><div class="inv-sector">AgriTech · Seed</div></div></div><div class="inv-pitch">Drone + ML precision farming. 40% water savings. 1,200 farms onboarded. $420K ARR.</div><div class="inv-stats"><div class="inv-stat"><div class="inv-stat-num">$450K</div><div class="inv-stat-label">Raised</div></div><div class="inv-stat"><div class="inv-stat-num">280%</div><div class="inv-stat-label">YoY Growth</div></div><div class="inv-stat"><div class="inv-stat-num">$2M</div><div class="inv-stat-label">Target Round</div></div><div class="inv-stat"><div class="inv-stat-num">5</div><div class="inv-stat-label">Team</div></div></div></div>
+    <div class="inv-card" onclick="openStartupModal(2)"><div class="inv-head"><div class="inv-logo">🔒</div><div><div class="inv-name">CipherGuard</div><div class="inv-sector">Cybersecurity · Pre-A</div></div></div><div class="inv-pitch">Zero-trust AI security for enterprise APIs. Blocked 2M attacks in beta. Enterprise contracts signed.</div><div class="inv-stats"><div class="inv-stat"><div class="inv-stat-num">$1.2M</div><div class="inv-stat-label">Raised</div></div><div class="inv-stat"><div class="inv-stat-num">620%</div><div class="inv-stat-label">YoY Growth</div></div><div class="inv-stat"><div class="inv-stat-num">$4M</div><div class="inv-stat-label">Target Round</div></div><div class="inv-stat"><div class="inv-stat-num">8</div><div class="inv-stat-label">Team</div></div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<div class="section reveal" id="testimonials" style="text-align:center">
+  <div class="section-tag">Success Stories</div>
+  <h2 class="section-title">Careers transformed<br>by OneVerse AI.</h2>
+  <div class="testi-grid" style="text-align:left;margin-top:2.5rem">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"OneVerse AI found me a $180K role in 11 days. The AI interview prep was spot on — I knew every question they asked at OpenCore."</div><div class="testi-author"><div class="testi-av" style="background:var(--red3)">RK</div><div><div class="testi-name">Rahul Kumar</div><div class="testi-role">AI Engineer · OpenCore Systems</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"I replaced Fiverr, Upwork, and LinkedIn. My freelance income tripled in 4 months. The AI matches clients perfectly to my exact skillset."</div><div class="testi-author"><div class="testi-av" style="background:#0C447C">SP</div><div><div class="testi-name">Sofia Patel</div><div class="testi-role">Freelance ML Engineer · $18K/mo</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"Found my CTO co-founder and $450K seed funding through OneVerse. What used to take years happened in 6 weeks. Absolutely unreal."</div><div class="testi-author"><div class="testi-av" style="background:#0F6E56">AM</div><div><div class="testi-name">Arun Menon</div><div class="testi-role">Founder · FarmGenius</div></div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PRICING ═══════════════ -->
+<div class="section reveal" id="pricing" style="text-align:center">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-title">Start free. Scale when ready.</h2>
+  <p class="section-sub" style="margin:0 auto">No credit card required. Cancel anytime. Every plan includes AI matching.</p>
+  <div class="pricing-grid">
+    <div class="plan-card"><div class="plan-name">Free</div><div class="plan-price">$0<small>/mo</small></div><div class="plan-tagline">For exploring the platform.</div><div class="plan-features"><div class="plan-feat"><span class="feat-check">✓</span>5 AI matches/day</div><div class="plan-feat"><span class="feat-check">✓</span>Basic skill score</div><div class="plan-feat"><span class="feat-check">✓</span>Resume builder (2 templates)</div><div class="plan-feat"><span class="feat-check">✓</span>Community access</div><div class="plan-feat"><span class="feat-x">✗</span><span style="opacity:.45">AI career coach</span></div><div class="plan-feat"><span class="feat-x">✗</span><span style="opacity:.45">Interview simulator</span></div></div><button class="plan-btn plan-btn-ghost" onclick="openAuth('signup')">Get Started Free →</button></div>
+    <div class="plan-card best"><div class="plan-name" style="color:var(--red2)">Pro ⭐ Most Popular</div><div class="plan-price">$19<small>/mo</small></div><div class="plan-tagline">For professionals & freelancers.</div><div class="plan-features"><div class="plan-feat"><span class="feat-check">✓</span>Unlimited AI opportunities</div><div class="plan-feat"><span class="feat-check">✓</span>Full skill + global rank</div><div class="plan-feat"><span class="feat-check">✓</span>AI career coach</div><div class="plan-feat"><span class="feat-check">✓</span>Portfolio + resume builder</div><div class="plan-feat"><span class="feat-check">✓</span>AI interview simulator</div><div class="plan-feat"><span class="feat-check">✓</span>Direct messaging + voice</div></div><button class="plan-btn plan-btn-red" onclick="openAuth('signup')">Upgrade to Pro →</button></div>
+    <div class="plan-card"><div class="plan-name">Business</div><div class="plan-price">$99<small>/mo</small></div><div class="plan-tagline">For teams, recruiters & companies.</div><div class="plan-features"><div class="plan-feat"><span class="feat-check">✓</span>Everything in Pro</div><div class="plan-feat"><span class="feat-check">✓</span>Post 50 jobs/month</div><div class="plan-feat"><span class="feat-check">✓</span>AI candidate ranking</div><div class="plan-feat"><span class="feat-check">✓</span>Team workspace</div><div class="plan-feat"><span class="feat-check">✓</span>ATS integration</div><div class="plan-feat"><span class="feat-check">✓</span>Analytics dashboard</div></div><button class="plan-btn plan-btn-ghost" onclick="openAuth('signup')">Get Business →</button></div>
+    <div class="plan-card"><div class="plan-name">Enterprise</div><div class="plan-price" style="font-size:26px;padding-top:8px">Custom</div><div class="plan-tagline">White-label, dedicated infra, custom AI.</div><div class="plan-features"><div class="plan-feat"><span class="feat-check">✓</span>Everything in Business</div><div class="plan-feat"><span class="feat-check">✓</span>SLA + dedicated support</div><div class="plan-feat"><span class="feat-check">✓</span>Custom AI model training</div><div class="plan-feat"><span class="feat-check">✓</span>White-label option</div><div class="plan-feat"><span class="feat-check">✓</span>SSO + SAML + On-premise</div></div><button class="plan-btn plan-btn-ghost" onclick="alert('Contact our sales team at enterprise@oneverse.ai')">Contact Sales →</button></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a class="logo" style="font-size:18px">
+        <div class="logo-badge">O</div>
+        OneVerse <span>AI</span>
+      </a>
+      <div class="footer-brand-desc">One Platform. Every Skill. Every Opportunity. Every Solution. The AI-powered Human Opportunity Operating System.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <a class="footer-link" onclick="goTo('jobs')">Jobs</a>
+      <a class="footer-link" onclick="goTo('freelance')">Freelance</a>
+      <a class="footer-link" onclick="goTo('learn')">Learning Hub</a>
+      <a class="footer-link" onclick="goTo('startups')">Startup Builder</a>
+      <a class="footer-link" onclick="openInterviewModal('hr')">AI Interview</a>
+      <a class="footer-link" onclick="goTo('resume')">Resume Builder</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <a class="footer-link">About Us</a>
+      <a class="footer-link">Blog</a>
+      <a class="footer-link">Careers</a>
+      <a class="footer-link">Press Kit</a>
+      <a class="footer-link" onclick="goTo('investor')">Investors</a>
+      <a class="footer-link">Contact</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <a class="footer-link">Privacy Policy</a>
+      <a class="footer-link">Terms of Service</a>
+      <a class="footer-link">Cookie Policy</a>
+      <a class="footer-link">Security</a>
+      <a class="footer-link">GDPR</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 OneVerse AI. All rights reserved.</span>
+    <span>🔴 Built with AI · Powered by OneVerse Intelligence</span>
+  </div>
+</footer>
+
+<!-- ═══════════════ MODALS ═══════════════ -->
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width:440px">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div id="authStep1">
+      <div class="modal-header">
+        <div class="modal-title" id="authTitle">Welcome back</div>
+        <div class="modal-sub" id="authSub">Sign in to your OneVerse AI account</div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <div class="modal-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</div>
+          <div class="modal-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</div>
+        </div>
+        <input class="m-input" type="email" placeholder="Email address" id="mEmail">
+        <input class="m-input" type="password" placeholder="Password" id="mPass">
+        <button class="auth-btn" onclick="handleAuth()">Sign In →</button>
+        <div class="or-div">or continue with</div>
+        <div class="social-row">
+          <button class="social-btn">🔵 Continue with Google</button>
+          <button class="social-btn">⚫ Continue with GitHub</button>
+          <button class="social-btn">🔷 Continue with Microsoft</button>
+        </div>
+      </div>
+    </div>
+    <div id="authStep2" style="display:none">
+      <div class="modal-header">
+        <div class="modal-title">You're in! 🎉</div>
+        <div class="modal-sub">Choose your primary role to personalize your experience</div>
+      </div>
+      <div class="modal-body">
+        <div class="role-picker">
+          <div class="role-pill" onclick="selectRole(this)"><div class="role-ico">🎓</div>Student</div>
+          <div class="role-pill" onclick="selectRole(this)"><div class="role-ico">⚡</div>Freelancer</div>
+          <div class="role-pill" onclick="selectRole(this)"><div class="role-ico">💼</div>Professional</div>
+          <div class="role-pill" onclick="selectRole(this)"><div class="role-ico">🚀</div>Startup Founder</div>
+          <div class="role-pill" onclick="selectRole(this)"><div class="role-ico">🔍</div>Recruiter</div>
+          <div class="role-pill" onclick="selectRole(this)"><div class="role-ico">💰</div>Investor</div>
+        </div>
+        <button class="auth-btn" style="margin-top:1rem" onclick="closeModal('authModal')">Enter OneVerse AI →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOB DETAIL MODAL -->
+<div class="modal-overlay" id="jobModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('jobModal')">✕</button>
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:.75rem">
+        <div style="width:48px;height:48px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px" id="jmLogo">🔴</div>
+        <div><div class="modal-title" id="jmTitle">Senior AI Engineer</div><div class="modal-sub" id="jmCompany">OpenCore Systems · Remote</div></div>
+      </div>
+      <span id="jmMatchPill" class="match-pill" style="font-size:13px;padding:4px 10px">97% AI Match</span>
+    </div>
+    <div class="modal-body">
+      <div class="job-meta-grid">
+        <div class="jmg-item"><div class="jmg-val" id="jmSalary">$180K–$220K</div><div class="jmg-label">Annual Salary</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="jmType">Full-time</div><div class="jmg-label">Job Type</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="jmLocation">Remote</div><div class="jmg-label">Location</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">About the role</div><div class="job-detail-text" id="jmDesc">Build and scale production ML systems serving millions of users. You'll lead the design of next-generation inference infrastructure, work closely with research teams on LLM deployments, and mentor a growing engineering team.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Requirements</div><div class="req-list" id="jmReqs"></div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Skills</div><div class="tags" id="jmTags" style="margin-top:4px"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('jobModal')">Save for Later</button>
+      <button class="btn btn-red" onclick="alert('Applied! AI-generated cover letter sent. Track this in your Applications dashboard.');closeModal('jobModal')">Apply with OneVerse AI →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FREELANCE DETAIL MODAL -->
+<div class="modal-overlay" id="freelanceModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('freelanceModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-title" id="fmTitle">Full-stack SaaS MVP Development</div>
+      <div class="modal-sub" id="fmMeta">DataBloom Inc · Posted 3h ago</div>
+    </div>
+    <div class="modal-body">
+      <div class="job-meta-grid">
+        <div class="jmg-item"><div class="jmg-val" id="fmBudget">$12,000</div><div class="jmg-label">Budget</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="fmDuration">4 weeks</div><div class="jmg-label">Timeline</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="fmProposals">18</div><div class="jmg-label">Proposals</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">Project Description</div><div class="job-detail-text" id="fmDesc">Build a subscription SaaS platform with Stripe integration, role-based auth, and an analytics dashboard. Stack: React 18 + FastAPI + PostgreSQL + Redis. Must be production-ready with CI/CD.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">AI-Generated Milestones</div><div class="milestone-list" id="fmMilestones"></div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Skills Required</div><div class="tags" id="fmTags" style="margin-top:4px"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('freelanceModal')">Save Project</button>
+      <button class="btn btn-red" onclick="alert('Proposal submitted! AI crafted a personalized bid based on your portfolio.');closeModal('freelanceModal')">Submit Proposal →</button>
+    </div>
+  </div>
+</div>
+
+<!-- COURSE DETAIL MODAL -->
+<div class="modal-overlay" id="courseModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('courseModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-title" id="cmTitle">LLM Engineering Masterclass</div>
+      <div class="modal-sub" id="cmMeta">42 lessons · 18 hrs · Advanced · ⭐ 4.9 (2.1K reviews)</div>
+    </div>
+    <div class="modal-body">
+      <div class="job-meta-grid">
+        <div class="jmg-item"><div class="jmg-val" id="cmProgress">65%</div><div class="jmg-label">Your Progress</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="cmLessons">42</div><div class="jmg-label">Lessons</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="cmHours">18 hrs</div><div class="jmg-label">Total Duration</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">What you'll learn</div><div class="job-detail-text" id="cmDesc">Master the full LLM engineering stack — from transformer architecture and fine-tuning to production deployment with vLLM, LangChain, and retrieval-augmented generation (RAG). Build real applications.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Syllabus</div><div class="syllabus-list" id="cmSyllabus"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('courseModal')">Add to Wishlist</button>
+      <button class="btn btn-red" id="cmEnrollBtn" onclick="alert('Continuing course... Opening lesson in learning environment.');closeModal('courseModal')">Continue Learning →</button>
+    </div>
+  </div>
+</div>
+
+<!-- STARTUP DETAIL MODAL -->
+<div class="modal-overlay" id="startupModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('startupModal')">✕</button>
+    <div class="modal-header">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:52px;height:52px;border-radius:12px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:26px" id="smIcon">🏥</div>
+        <div><div class="modal-title" id="smName">MediCore AI</div><div class="modal-sub" id="smStage">Series A · HealthTech</div></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="job-meta-grid">
+        <div class="jmg-item"><div class="jmg-val" id="smRaised">$2.8M</div><div class="jmg-label">Raised</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="smTarget">$5M</div><div class="jmg-label">Target</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="smGrowth">400%</div><div class="jmg-label">YoY Growth</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">About</div><div class="job-detail-text" id="smDesc">AI-powered diagnostic platform reducing misdiagnosis by 73%. Deployed in 40+ hospitals across India. FDA clearance pending Q2 2025.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Open Roles</div><div class="req-list" id="smRoles"></div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Team</div><div class="team-list" id="smTeam"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('startupModal')">View Pitch Deck</button>
+      <button class="btn btn-red" onclick="alert('Connection request sent to the founding team!');closeModal('startupModal')">Apply / Connect →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PERSON PROFILE MODAL -->
+<div class="modal-overlay" id="personModal">
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" onclick="closeModal('personModal')">✕</button>
+    <div class="modal-header">
+      <div class="profile-header">
+        <div class="profile-av-lg" id="pmAvatar" style="background:var(--red3)">PS</div>
+        <div>
+          <div class="modal-title" id="pmName">Priya Sharma</div>
+          <div class="modal-sub" id="pmRole">AI Research Lead · Google</div>
+          <div class="profile-badges" id="pmBadges"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="profile-stats">
+        <div class="prof-stat"><div class="prof-stat-num" id="pmConnections">1,240</div><div class="prof-stat-label">Connections</div></div>
+        <div class="prof-stat"><div class="prof-stat-num" id="pmPosts">47</div><div class="prof-stat-label">Posts</div></div>
+        <div class="prof-stat"><div class="prof-stat-num" id="pmRank">#38</div><div class="prof-stat-label">Global Rank</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">About</div><div class="job-detail-text" id="pmBio">AI Research Lead at Google Brain working on multimodal models and efficient inference. Former PhD from IIT Bombay. Published 12 papers on NLP and computer vision.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Skills</div><div class="tags" id="pmSkills" style="margin-top:4px"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="alert('Message sent!');closeModal('personModal')">Message</button>
+      <button class="btn btn-red" id="pmConnectBtn" onclick="this.textContent='✓ Connected';this.style.background='var(--bg3)';this.style.color='var(--text3)';this.style.border='1px solid var(--border2)'">Connect</button>
+    </div>
+  </div>
+</div>
+
+<!-- CANDIDATE MODAL -->
+<div class="modal-overlay" id="candidateModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('candidateModal')">✕</button>
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(229,57,53,.15);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--red2)" id="cadAvatar">OD</div>
+        <div><div class="modal-title" id="cadName">Omkar Desai</div><div class="modal-sub" id="cadRole">Senior AI Engineer</div></div>
+        <span class="ai-score-badge" style="margin-left:auto;font-size:16px" id="cadScore">⭐ 97/100</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="job-meta-grid">
+        <div class="jmg-item"><div class="jmg-val" id="cadMatch">98%</div><div class="jmg-label">Skills Match</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="cadExp">4 yrs</div><div class="jmg-label">Experience</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="cadStatus">Interview</div><div class="jmg-label">Status</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">AI Summary</div><div class="job-detail-text" id="cadSummary">Exceptional AI engineering candidate with deep LLM expertise. Built inference systems at scale, led teams, and has strong open-source contributions. Top 1% globally in AI Engineering on OneVerse AI platform.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Top Skills</div><div class="tags" id="cadSkills" style="margin-top:4px"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="alert('Candidate rejected and notified.');closeModal('candidateModal')">Reject</button>
+      <button class="btn btn-ghost" onclick="closeModal('candidateModal')">Move to Review</button>
+      <button class="btn btn-red" onclick="alert('Interview scheduled! Calendar invite sent to candidate.');closeModal('candidateModal')">Schedule Interview →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal" style="max-width:460px">
+    <button class="modal-close" onclick="closeModal('taskModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-title" id="taskTitle">Task Details</div>
+    </div>
+    <div class="modal-body">
+      <div class="job-meta-grid" style="grid-template-columns:1fr 1fr">
+        <div class="jmg-item"><div class="jmg-val" id="taskPriority">High</div><div class="jmg-label">Priority</div></div>
+        <div class="jmg-item"><div class="jmg-val" id="taskDue">Dec 22</div><div class="jmg-label">Due Date</div></div>
+      </div>
+      <div class="job-detail-section"><div class="job-detail-label">Assignee</div><div class="job-detail-text" id="taskAssignee">You</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Description</div><div class="job-detail-text">Optimize LLM inference latency using quantization techniques, vLLM batching, and KV-cache tuning. Target: reduce P99 latency from 2.4s to under 800ms.</div></div>
+      <div class="job-detail-section"><div class="job-detail-label">Update Status</div>
+        <div class="filter-row" style="margin-bottom:0">
+          <button class="filter-btn" onclick="this.parentNode.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Backlog</button>
+          <button class="filter-btn active" onclick="this.parentNode.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">In Progress</button>
+          <button class="filter-btn" onclick="this.parentNode.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Review</button>
+          <button class="filter-btn" onclick="this.parentNode.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Done</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('taskModal')">Cancel</button>
+      <button class="btn btn-red" onclick="alert('Task updated!');closeModal('taskModal')">Save Changes →</button>
+    </div>
+  </div>
+</div>
+
+<!-- INTERVIEW SIMULATOR MODAL -->
+<div class="modal-overlay" id="interviewModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('interviewModal');clearInterval(window.simTimer)">✕</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 1.25rem;background:var(--bg3);border-bottom:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.25);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--red2)">SA</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--text3)" id="simInterviewerName">Sarah Anderson</div><div style="font-size:11px;color:var(--green)">● Live session</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:13px;font-weight:500;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-variant-numeric:tabular-nums" id="simTimer">00:00</span>
+        <span style="font-size:12px;color:var(--text2)" id="simCounter">Q 1 / 8</span>
+      </div>
+    </div>
+    <div style="height:2px;background:var(--bg3)"><div style="height:100%;background:var(--red);transition:width .5s" id="simProgress" style="width:12.5%"></div></div>
+    <div style="padding:9px 1.25rem;background:rgba(229,57,53,.05);border-bottom:1px solid rgba(229,57,53,.18);display:flex;align-items:center;gap:8px">
+      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--red2)" id="simStageLabel">Stage 1 — Introduction</span>
+      <div style="display:flex;gap:5px;margin-left:auto" id="simStageDots">
+        <div class="sdot active" id="simDot0"></div><div class="sdot" id="simDot1"></div><div class="sdot" id="simDot2"></div><div class="sdot" id="simDot3"></div>
+      </div>
+    </div>
+    <div class="sim-body" id="simBody"></div>
+    <div class="hint-chips-row" id="simHints"></div>
+    <div class="sim-input-row" id="simInputRow">
+      <textarea class="sim-textarea" id="simAnswer" placeholder="Type your answer here… (Enter to submit)"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="sim-send" onclick="submitSimAnswer()">Submit →</button>
+        <button class="sim-skip" onclick="skipSimQuestion()">Skip</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   PARTICLE CANVAS
+══════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('particle-canvas'),ctx=c.getContext('2d');
+  let W,H,nodes=[],mouse={x:-999,y:-999};
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();
+  window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  class P{
+    constructor(){this.reset();}
+    reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.45;this.vy=(Math.random()-.5)*.45;this.r=Math.random()*1.8+.7;this.p=Math.random()*Math.PI*2;}
+    update(){
+      this.x+=this.vx;this.y+=this.vy;this.p+=.018;
+      if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1;
+      let dx=mouse.x-this.x,dy=mouse.y-this.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<160){this.vx+=dx/d*.012;this.vy+=dy/d*.012;}
+      let s=Math.sqrt(this.vx*this.vx+this.vy*this.vy);
+      if(s>1.1){this.vx/=s;this.vy/=s;this.vx*=1.1;this.vy*=1.1;}
+    }
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(229,57,53,${.4+.25*Math.sin(this.p)})`;ctx.fill();}
+  }
+  for(let i=0;i<80;i++)nodes.push(new P());
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        let dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(229,57,53,${(1-d/130)*.2})`;ctx.lineWidth=.5;ctx.stroke();}
+      }
+      let dx=mouse.x-nodes[i].x,dy=mouse.y-nodes[i].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<200){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(mouse.x,mouse.y);ctx.strokeStyle=`rgba(255,82,82,${(1-d/200)*.4})`;ctx.lineWidth=.7;ctx.stroke();}
+      nodes[i].update();nodes[i].draw();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('shown');}),{threshold:.08})
+  .observe(...[document.querySelectorAll('.reveal')].flatMap(n=>[...n]));
+document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(([e])=>{if(e.isIntersecting)el.classList.add('shown');},{threshold:.08}).observe(el));
+
+/* ══════════════════════════════════════════
+   SKILL BARS
+══════════════════════════════════════════ */
+new IntersectionObserver(([e])=>{
+  if(e.isIntersecting) document.querySelectorAll('.skill-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*100));
+},{threshold:.3}).observe(document.getElementById('skills'));
+
+/* ══════════════════════════════════════════
+   COUNTER ANIMATION
+══════════════════════════════════════════ */
+function countUp(id,target,dur){
+  let s=0,step=target/dur*16,el=document.getElementById(id);
+  let iv=setInterval(()=>{s=Math.min(s+step,target);el.textContent=Math.round(s);if(s>=target)clearInterval(iv);},16);
+}
+new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){countUp('oc1',12,900);countUp('oc2',7,900);countUp('oc3',3,900);countUp('oc4',2,900);}
+},{threshold:.4}).observe(document.getElementById('opportunities'));
+
+/* ══════════════════════════════════════════
+   NAV SCROLL ACTIVE
+══════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  const ids=['opportunities','jobs','freelance','learn','startups','network','pricing'];
+  const pos=window.scrollY+80;
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(pos>=el.offsetTop&&pos<el.offsetTop+el.offsetHeight){
+      document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));
+    }
+  });
+});
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function goTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+
+/* ══════════════════════════════════════════
+   NOTIFICATIONS
+══════════════════════════════════════════ */
+function toggleNotif(){document.getElementById('notifPanel').classList.toggle('open');}
+function clearNotifs(){document.querySelectorAll('.notif-item.unread').forEach(n=>n.classList.remove('unread'));document.querySelectorAll('.notif-unread-dot').forEach(d=>d.remove());document.getElementById('notifDot').style.display='none';}
+document.addEventListener('click',e=>{if(!e.target.closest('#notifPanel')&&!e.target.closest('.notif-wrap'))document.getElementById('notifPanel').classList.remove('open');});
+
+/* ══════════════════════════════════════════
+   AUTH
+══════════════════════════════════════════ */
+let authMode='login';
+function openAuth(mode){
+  authMode=mode;
+  document.getElementById('authStep1').style.display='block';
+  document.getElementById('authStep2').style.display='none';
+  if(mode==='signup'){
+    document.getElementById('authTitle').textContent='Join OneVerse AI';
+    document.getElementById('authSub').textContent='Create your free account in seconds';
+    switchAuthTab('signup');
+  } else {
+    document.getElementById('authTitle').textContent='Welcome back';
+    document.getElementById('authSub').textContent='Sign in to your OneVerse AI account';
+    switchAuthTab('login');
+  }
+  openModal('authModal');
+}
+function switchAuthTab(mode){
+  authMode=mode;
+  document.getElementById('tabLogin').classList.toggle('active',mode==='login');
+  document.getElementById('tabSignup').classList.toggle('active',mode==='signup');
+  const btn=document.querySelector('#authStep1 .auth-btn');
+  btn.textContent=mode==='login'?'Sign In →':'Create Account →';
+}
+function handleAuth(){
+  const e=document.getElementById('mEmail').value,p=document.getElementById('mPass').value;
+  if(!e||!p){alert('Please fill in all fields.');return;}
+  if(authMode==='signup'){document.getElementById('authStep1').style.display='none';document.getElementById('authStep2').style.display='block';}
+  else {closeModal('authModal');}
+}
+function selectRole(el){document.querySelectorAll('.role-pill').forEach(p=>p.classList.remove('selected'));el.classList.add('selected');}
+
+/* ══════════════════════════════════════════
+   JOB DATA & MODAL
+══════════════════════════════════════════ */
+const JOBS=[
+  {logo:'🔴',title:'Senior AI Engineer',company:'OpenCore Systems',location:'Remote',salary:'$180K–$220K',type:'Full-time',match:'97%',desc:'Build and scale production ML systems serving millions of users. Lead design of next-gen inference infrastructure, work with research on LLM deployments, mentor growing engineering team.',reqs:['5+ years ML engineering experience','Production LLM deployment expertise','Python, FastAPI, Kubernetes proficiency','Experience with model optimization (quantization, distillation)','Strong system design skills at scale'],skills:['Python','LLMs','FastAPI','AWS','Kubernetes','PyTorch']},
+  {logo:'🟢',title:'ML Platform Engineer',company:'Stripe',location:'San Francisco',salary:'$200K–$240K',type:'Full-time',match:'94%',desc:'Own the ML platform powering fraud detection, smart routing, and financial intelligence. Build tools that 2,000+ Stripe engineers use daily.',reqs:['4+ years platform/infrastructure engineering','ML systems expertise at scale','Distributed systems knowledge','Experience with Spark, Ray, or similar','Strong Go or Python skills'],skills:['Go','Python','Spark','Kubernetes','MLflow','Redis']},
+  {logo:'🔷',title:'Backend Engineer (FastAPI)',company:'Vercel',location:'Remote',salary:'$130K–$160K',type:'Contract',match:'91%',desc:'Build the APIs powering the next generation of Vercel deployment infrastructure. Work on high-throughput systems with sub-100ms response requirements.',reqs:['3+ years backend development','FastAPI / Python expertise','PostgreSQL and Redis proficiency','REST + WebSocket API design','Experience with cloud-native architectures'],skills:['FastAPI','Python','PostgreSQL','Redis','Docker','AWS']},
+  {logo:'🚀',title:'AI Research Engineer',company:'NeuralStack',location:'Bengaluru',salary:'₹40L–₹60L',type:'Full-time',match:'88%',desc:'Work at the frontier of AI research and engineering. Build novel architectures, run experiments, publish results, and ship them to production.',reqs:['Strong ML fundamentals and mathematics','PyTorch / JAX proficiency','Research publication experience preferred','Ability to work at both research and engineering level'],skills:['PyTorch','JAX','Python','CUDA','Transformers','Research']},
+  {logo:'⭐',title:'ML Research Intern',company:'Google DeepMind',location:'London',salary:'£60K pro-rata',type:'Internship (6mo)',match:'85%',desc:'Work alongside world-class researchers on frontier AI problems. Contribute to ongoing research projects with potential for publication and impact.',reqs:['MSc or PhD in CS, ML, or related field','Strong math and programming foundations','PyTorch or TensorFlow experience','Prior research experience or publications a plus'],skills:['Python','PyTorch','Research','NLP','Deep Learning']},
+  {logo:'🟠',title:'Staff Data Scientist',company:'Anthropic',location:'Remote',salary:'$250K–$300K',type:'Full-time',match:'92%',desc:'Drive data-driven insights at the frontier of AI safety. Build the analytical systems that help us understand and improve AI model behavior.',reqs:['7+ years data science experience','Causal inference expertise','Large-scale data pipeline experience','Strong Python and SQL skills','Experience with LLM evaluation a strong plus'],skills:['Python','SQL','Causal Inference','Statistics','LLMs','dbt']},
+];
+function openJobModal(idx){
+  const j=JOBS[idx];
+  document.getElementById('jmLogo').textContent=j.logo;
+  document.getElementById('jmTitle').textContent=j.title;
+  document.getElementById('jmCompany').textContent=j.company+' · '+j.location;
+  document.getElementById('jmMatchPill').textContent=j.match+' AI Match';
+  document.getElementById('jmSalary').textContent=j.salary;
+  document.getElementById('jmType').textContent=j.type;
+  document.getElementById('jmLocation').textContent=j.location;
+  document.getElementById('jmDesc').textContent=j.desc;
+  document.getElementById('jmReqs').innerHTML=j.reqs.map(r=>`<div class="req-item"><span class="req-dot">•</span><span>${r}</span></div>`).join('');
+  document.getElementById('jmTags').innerHTML=j.skills.map(s=>`<span class="tag">${s}</span>`).join('');
+  openModal('jobModal');
+}
+
+/* ══════════════════════════════════════════
+   FREELANCE DATA & MODAL
+══════════════════════════════════════════ */
+const FREELANCE=[
+  {title:'Full-stack SaaS MVP Development',client:'DataBloom Inc',budget:'$12,000',duration:'4 weeks',proposals:'18',desc:'Build a subscription SaaS platform with Stripe integration, role-based auth, and analytics dashboard. Stack: React 18 + FastAPI + PostgreSQL + Redis. Must be production-ready with CI/CD pipeline.',milestones:[{t:'Project setup + auth system',a:'$2,400',d:'Week 1'},{t:'Core features + API',a:'$4,800',d:'Week 2–3'},{t:'Dashboard + payment integration',a:'$3,600',d:'Week 4'},{t:'Testing + deployment',a:'$1,200',d:'Final'}],skills:['React','FastAPI','PostgreSQL','Stripe','Redis','Docker']},
+  {title:'AI Chatbot for Customer Support',client:'RetailFlow',budget:'$5,500',duration:'2 weeks',proposals:'7',desc:'LLM-powered chatbot integrated with Zendesk. Must handle 500+ concurrent users, support multi-language, and have fallback to human agents.',milestones:[{t:'LLM setup + Zendesk integration',a:'$2,000',d:'Week 1'},{t:'Multi-language + scale testing',a:'$2,000',d:'Week 2'},{t:'Deployment + monitoring',a:'$1,500',d:'Final'}],skills:['LangChain','OpenAI','Python','Zendesk','Redis']},
+  {title:'Mobile App UI/UX Redesign',client:'FinPulse',budget:'$3,200',duration:'1 week',proposals:'24',desc:'Complete redesign of 3 core screens of a fintech app: dashboard, transactions, and profile. Deliver Figma source files + React Native implementation.',milestones:[{t:'Figma wireframes + design',a:'$1,200',d:'Days 1–3'},{t:'React Native implementation',a:'$1,600',d:'Days 4–6'},{t:'QA + revisions',a:'$400',d:'Day 7'}],skills:['Figma','React Native','UI/UX','TypeScript']},
+  {title:'Data Pipeline + ML Deployment',client:'InsightCore',budget:'$8,000',duration:'3 weeks',proposals:'11',desc:'ETL pipeline from 5 data sources to a feature store, then deploy ML model with real-time inference API. Must handle 1M events/day.',milestones:[{t:'ETL pipeline build',a:'$3,000',d:'Week 1'},{t:'Feature store + model serving',a:'$3,500',d:'Week 2'},{t:'Monitoring + optimization',a:'$1,500',d:'Week 3'}],skills:['Airflow','Spark','MLflow','FastAPI','PostgreSQL']},
+  {title:'Smart Contract + Web3 Frontend',client:'NftMarket',budget:'$2,800',duration:'5 days',proposals:'9',desc:'Solidity NFT marketplace contract with auction mechanics + Next.js frontend with MetaMask wallet connect, IPFS asset storage.',milestones:[{t:'Smart contract development',a:'$1,400',d:'Days 1–2'},{t:'Frontend + wallet integration',a:'$1,000',d:'Days 3–4'},{t:'Testing + deploy to mainnet',a:'$400',d:'Day 5'}],skills:['Solidity','Next.js','Web3.js','IPFS','TypeScript']},
+];
+function openFreelanceModal(idx){
+  const f=FREELANCE[idx];
+  document.getElementById('fmTitle').textContent=f.title;
+  document.getElementById('fmMeta').textContent=f.client+' · Posted recently';
+  document.getElementById('fmBudget').textContent=f.budget;
+  document.getElementById('fmDuration').textContent=f.duration;
+  document.getElementById('fmProposals').textContent=f.proposals;
+  document.getElementById('fmDesc').textContent=f.desc;
+  document.getElementById('fmMilestones').innerHTML=f.milestones.map(m=>`<div class="milestone-item"><div><div class="ms-title">${m.t}</div><div class="ms-duration">${m.d}</div></div><span class="ms-amount">${m.a}</span></div>`).join('');
+  document.getElementById('fmTags').innerHTML=f.skills.map(s=>`<span class="tag">${s}</span>`).join('');
+  openModal('freelanceModal');
+}
+
+/* ══════════════════════════════════════════
+   COURSE DATA & MODAL
+══════════════════════════════════════════ */
+const COURSES=[
+  {title:'LLM Engineering Masterclass',meta:'42 lessons · 18 hrs · Advanced · ⭐ 4.9',progress:'65%',lessons:'42',hours:'18 hrs',desc:'Master the full LLM engineering stack — transformers, fine-tuning, RAG, and production deployment with vLLM, LangChain, and vector DBs.',syllabus:[{n:1,t:'Transformer architecture deep dive',done:true},{n:2,t:'Tokenization and embedding layers',done:true},{n:3,t:'Fine-tuning with LoRA and QLoRA',done:true},{n:4,t:'Building RAG systems from scratch',done:true},{n:5,t:'Production inference with vLLM',done:false},{n:6,t:'Evaluation and benchmarking LLMs',done:false},{n:7,t:'Building LLM-powered applications',done:false}],btnText:'Continue Learning →'},
+  {title:'React 19 + Next.js 15',meta:'38 lessons · 22 hrs · Intermediate · ⭐ 4.8',progress:'30%',lessons:'38',hours:'22 hrs',desc:'Full React 19 with Server Components, Actions, and the new compiler. Next.js 15 App Router, streaming, partial prerendering, and deployment.',syllabus:[{n:1,t:'React 19 new features overview',done:true},{n:2,t:'Server and Client Components',done:true},{n:3,t:'React Server Actions',done:false},{n:4,t:'Next.js 15 App Router deep dive',done:false},{n:5,t:'Data fetching patterns',done:false},{n:6,t:'Performance and optimization',done:false}],btnText:'Continue Learning →'},
+  {title:'Data Engineering with Spark',meta:'55 lessons · 30 hrs · Advanced · ⭐ 4.7',progress:'0%',lessons:'55',hours:'30 hrs',desc:'Build production data pipelines with Apache Spark, dbt, Airflow, and Delta Lake. Covers batch and streaming architectures for petabyte-scale data.',syllabus:[{n:1,t:'Spark fundamentals and RDDs',done:false},{n:2,t:'DataFrames and Spark SQL',done:false},{n:3,t:'Streaming with Structured Streaming',done:false},{n:4,t:'dbt for data transformation',done:false},{n:5,t:'Airflow orchestration',done:false},{n:6,t:'Delta Lake and data lakehouse',done:false}],btnText:'Enroll Free →'},
+  {title:'Deep Learning from Scratch',meta:'61 lessons · 35 hrs · Expert · ⭐ 4.9',progress:'10%',lessons:'61',hours:'35 hrs',desc:'Build neural networks from first principles — backprop, CNNs, RNNs, attention, transformers — implementing everything in pure NumPy then PyTorch.',syllabus:[{n:1,t:'Neural nets and backpropagation',done:true},{n:2,t:'Optimization algorithms',done:false},{n:3,t:'CNNs and computer vision',done:false},{n:4,t:'RNNs and sequence models',done:false},{n:5,t:'Attention and transformers',done:false},{n:6,t:'Practical PyTorch projects',done:false}],btnText:'Continue Learning →'},
+  {title:'UI/UX Design Systems',meta:'28 lessons · 14 hrs · Beginner · ⭐ 4.6',progress:'45%',lessons:'28',hours:'14 hrs',desc:'Build scalable design systems in Figma. Tokens, component libraries, documentation, accessibility, and handing off to developers.',syllabus:[{n:1,t:'Design tokens and foundations',done:true},{n:2,t:'Component architecture',done:true},{n:3,t:'Auto layout mastery',done:false},{n:4,t:'Accessibility in design',done:false},{n:5,t:'Developer handoff and docs',done:false}],btnText:'Continue Learning →'},
+  {title:'FastAPI & Microservices',meta:'32 lessons · 16 hrs · Intermediate · ⭐ 4.8',progress:'0%',lessons:'32',hours:'16 hrs',desc:'Build production-grade REST and WebSocket APIs with FastAPI, async SQLAlchemy, Alembic migrations, Pydantic v2, and containerized deployment.',syllabus:[{n:1,t:'FastAPI fundamentals',done:false},{n:2,t:'Pydantic v2 and validation',done:false},{n:3,t:'Async SQLAlchemy + Alembic',done:false},{n:4,t:'Auth with JWT and OAuth2',done:false},{n:5,t:'Testing and CI/CD',done:false},{n:6,t:'Docker + Kubernetes deployment',done:false}],btnText:'Enroll Free →'},
+];
+function openCourseModal(idx){
+  const c=COURSES[idx];
+  document.getElementById('cmTitle').textContent=c.title;
+  document.getElementById('cmMeta').textContent=c.meta;
+  document.getElementById('cmProgress').textContent=c.progress;
+  document.getElementById('cmLessons').textContent=c.lessons;
+  document.getElementById('cmHours').textContent=c.hours;
+  document.getElementById('cmDesc').textContent=c.desc;
+  document.getElementById('cmSyllabus').innerHTML=c.syllabus.map(s=>`<div class="syllabus-item"><span class="syl-num">${String(s.n).padStart(2,'0')}</span><span style="flex:1">${s.t}</span><span class="${s.done?'syl-check':'syl-lock'}">${s.done?'✓':'🔒'}</span></div>`).join('');
+  document.getElementById('cmEnrollBtn').textContent=c.btnText;
+  openModal('courseModal');
+}
+
+/* ══════════════════════════════════════════
+   STARTUP DATA & MODAL
+══════════════════════════════════════════ */
+const STARTUPS=[
+  {icon:'🏥',name:'MediCore AI',stage:'Series A · HealthTech',raised:'$2.8M',target:'$5M',growth:'400%',desc:'AI-powered diagnostic platform reducing misdiagnosis by 73%. Deployed in 40+ hospitals across India. FDA clearance pending Q2 2025. Targeting $50M ARR by 2026.',roles:['CTO — Lead all engineering, equity 3–5%','Senior ML Engineer — Medical AI models, ₹30–50L','Product Manager — B2B healthcare SaaS, ₹25–40L'],team:[{av:'VR',c:'#B71C1C',name:'Vijay Rao',role:'CEO & Founder'},{av:'PM',c:'#0C447C',name:'Pooja Mehta',role:'Chief Medical Officer'},{av:'AS',c:'#0F6E56',name:'Ankit Shah',role:'Head of Engineering'}]},
+  {icon:'🌾',name:'FarmGenius',stage:'Seed · AgriTech',raised:'$450K',target:'$2M',growth:'280%',desc:'Precision farming using drone imagery + ML to predict crop yield and optimize irrigation 40% more efficiently. 1,200 farms onboarded. Targeting 50,000 farms by 2026.',roles:['Co-founder (Tech) — CTO role, equity 10–20%','Drone Software Engineer — Computer vision, ₹18–28L','Backend Engineer — IoT data pipelines, ₹15–25L'],team:[{av:'AM',c:'#0F6E56',name:'Arun Menon',role:'CEO & Founder'},{av:'SP',c:'#854F0B',name:'Sita Patel',role:'Head of Agronomy'}]},
+  {icon:'📚',name:'EduVerse',stage:'Pre-seed · EdTech',raised:'$120K',target:'$800K',growth:'180%',desc:'Personalized K-12 tutoring using adaptive AI that adjusts difficulty in real-time based on student performance. 3,000 students. 91% parent satisfaction score.',roles:['Full-stack Developer — React + Node.js, equity 3–8%','AI/ML Engineer — Adaptive learning algorithms, equity 2–5%','UI/UX Designer — EdTech product design, ₹12–20L'],team:[{av:'DG',c:'#854F0B',name:'Divya Gupta',role:'CEO & Founder'}]},
+];
+function openStartupModal(idx){
+  const s=STARTUPS[idx];
+  document.getElementById('smIcon').textContent=s.icon;
+  document.getElementById('smName').textContent=s.name;
+  document.getElementById('smStage').textContent=s.stage;
+  document.getElementById('smRaised').textContent=s.raised;
+  document.getElementById('smTarget').textContent=s.target;
+  document.getElementById('smGrowth').textContent=s.growth;
+  document.getElementById('smDesc').textContent=s.desc;
+  document.getElementById('smRoles').innerHTML=s.roles.map(r=>`<div class="req-item"><span class="req-dot">→</span><span>${r}</span></div>`).join('');
+  document.getElementById('smTeam').innerHTML=s.team.map(m=>`<div class="team-member"><div class="team-av" style="background:${m.c}">${m.av}</div><div class="team-name">${m.name}</div><div class="team-role">${m.role}</div></div>`).join('');
+  openModal('startupModal');
+}
+
+/* ══════════════════════════════════════════
+   PERSON DATA & MODAL
+══════════════════════════════════════════ */
+const PEOPLE=[
+  {av:'PS',c:'#B71C1C',name:'Priya Sharma',role:'AI Research Lead · Google',connections:'1,240',posts:'47',rank:'#38',bio:'AI Research Lead at Google Brain working on multimodal models and efficient inference. Former PhD from IIT Bombay. Published 12 papers on NLP and computer vision.',skills:['PyTorch','Transformers','NLP','Computer Vision','Python','CUDA'],badges:['AI Pioneer','Top 50 Global','Open Source']},
+  {av:'AR',c:'#0C447C',name:'Arjun Reddy',role:'CTO · NeuralStack',connections:'856',posts:'31',rank:'#142',bio:'CTO building the infrastructure layer for the next generation of AI applications. 8 years of engineering leadership. Angel investor in 4 startups.',skills:['System Design','AWS','Kubernetes','Python','Go','Leadership'],badges:['Startup Founder','Top 200 Global']},
+  {av:'SK',c:'#0F6E56',name:'Sara Kim',role:'VC Partner · a16z',connections:'3,200',posts:'89',rank:'#15',bio:'Partner at a16z covering AI infrastructure and developer tools. Former founder (2 exits). Invested in 40+ companies including 3 unicorns.',skills:['Venture Capital','Due Diligence','AI/ML','FinTech','Startups'],badges:['Top Investor','Unicorn Backer']},
+  {av:'MK',c:'#534AB7',name:'Mohamed Khalil',role:'ML Engineer · Stripe',connections:'620',posts:'18',rank:'#287',bio:'ML Engineer at Stripe working on fraud detection models processing $1T+ in payments annually. Kaggle Grandmaster. Open-source contributor.',skills:['Python','XGBoost','Deep Learning','Fraud Detection','Feature Engineering'],badges:['Kaggle GM','Stripe']},
+  {av:'DG',c:'#854F0B',name:'Divya Gupta',role:'Founder · EduVerse',connections:'410',posts:'24',rank:'#631',bio:'Founder of EduVerse, personalizing K-12 education with AI. IIM Ahmedabad MBA. Former product manager at BYJU\'s. Passionate about education equity.',skills:['Product Management','EdTech','AI','Business Strategy','Fundraising'],badges:['Founder','EdTech Pioneer']},
+  {av:'RA',c:'#3B6D11',name:'Riya Anand',role:'Data Scientist · Meta',connections:'740',posts:'35',rank:'#203',bio:'Senior Data Scientist at Meta working on feed ranking and content understanding. PhD in Statistics from Stanford. Loves Bayesian inference and causal ML.',skills:['Python','R','Causal Inference','Statistics','PyTorch','SQL'],badges:['Meta','Stanford PhD']},
+];
+function openPersonModal(idx){
+  const p=PEOPLE[idx];
+  document.getElementById('pmAvatar').style.background=p.c;
+  document.getElementById('pmAvatar').textContent=p.av;
+  document.getElementById('pmName').textContent=p.name;
+  document.getElementById('pmRole').textContent=p.role;
+  document.getElementById('pmConnections').textContent=p.connections;
+  document.getElementById('pmPosts').textContent=p.posts;
+  document.getElementById('pmRank').textContent=p.rank;
+  document.getElementById('pmBio').textContent=p.bio;
+  document.getElementById('pmSkills').innerHTML=p.skills.map(s=>`<span class="tag">${s}</span>`).join('');
+  document.getElementById('pmBadges').innerHTML=p.badges.map(b=>`<span class="profile-badge">${b}</span>`).join('');
+  const btn=document.getElementById('pmConnectBtn');
+  btn.textContent=idx===0?'✓ Connected':'Connect';
+  if(idx===0){btn.style.background='var(--bg3)';btn.style.color='var(--text3)';btn.style.border='1px solid var(--border2)';}
+  else{btn.style.background='var(--red)';btn.style.color='#fff';btn.style.border='none';}
+  openModal('personModal');
+}
+
+/* ══════════════════════════════════════════
+   CANDIDATE MODAL
+══════════════════════════════════════════ */
+const CANDIDATES=[
+  {av:'OD',name:'Omkar Desai',role:'Senior AI Engineer',score:'⭐ 97/100',match:'98%',exp:'4 yrs',status:'Interview',summary:'Exceptional AI engineering candidate with deep LLM expertise. Built inference systems at scale, led teams, and strong open-source contributions. Top 1% globally in AI Engineering.',skills:['Python','LLMs','FastAPI','Kubernetes','PyTorch','AWS']},
+  {av:'AM',name:'Ananya Mehta',role:'ML Platform Engineer',score:'⭐ 93/100',match:'91%',exp:'6 yrs',status:'Review',summary:'Strong ML platform engineer with experience at scale. Led migrations of ML systems at two unicorn startups. Deep Kubernetes and Spark expertise.',skills:['Spark','Kubernetes','MLflow','Python','Go','AWS']},
+  {av:'RJ',name:'Rahul Joshi',role:'Backend Engineer',score:'⭐ 88/100',match:'85%',exp:'3 yrs',status:'Applied',summary:'Solid backend engineer with FastAPI and PostgreSQL expertise. Strong system design fundamentals. Good communication and collaborative work style based on references.',skills:['FastAPI','Python','PostgreSQL','Redis','Docker']},
+  {av:'FA',name:'Fatima Al-Hassan',role:'Senior AI Engineer',score:'⭐ 86/100',match:'82%',exp:'5 yrs',status:'Applied',summary:'Experienced AI engineer from UAE with strong NLP background. Publications in ACL and EMNLP. Excellent written communication. Timezone may require flexibility.',skills:['Python','NLP','Transformers','PyTorch','Arabic NLP']},
+];
+function openCandidateModal(idx){
+  const c=CANDIDATES[idx];
+  document.getElementById('cadAvatar').textContent=c.av;
+  document.getElementById('cadName').textContent=c.name;
+  document.getElementById('cadRole').textContent=c.role;
+  document.getElementById('cadScore').textContent=c.score;
+  document.getElementById('cadMatch').textContent=c.match;
+  document.getElementById('cadExp').textContent=c.exp;
+  document.getElementById('cadStatus').textContent=c.status;
+  document.getElementById('cadSummary').textContent=c.summary;
+  document.getElementById('cadSkills').innerHTML=c.skills.map(s=>`<span class="tag">${s}</span>`).join('');
+  openModal('candidateModal');
+}
+
+/* ══════════════════════════════════════════
+   TASK MODAL
+══════════════════════════════════════════ */
+function openTaskModal(title,priority,due,assignee){
+  document.getElementById('taskTitle').textContent=title;
+  document.getElementById('taskPriority').textContent=priority;
+  document.getElementById('taskDue').textContent=due;
+  document.getElementById('taskAssignee').textContent=assignee;
+  openModal('taskModal');
+}
+
+/* ══════════════════════════════════════════
+   FILTERS
+══════════════════════════════════════════ */
+function filterJobs(type,btn){
+  document.querySelectorAll('#jobFilters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#jobsList .job-card').forEach(c=>{c.style.display=(type==='all'||c.dataset.type.includes(type))?'flex':'none';});
+}
+function filterCourses(cat,btn){
+  document.querySelectorAll('#courseFilters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#courseGrid .course-card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';});
+}
+
+/* ══════════════════════════════════════════
+   RESUME LIVE PREVIEW
+══════════════════════════════════════════ */
+function updateResume(){
+  document.getElementById('pvName').textContent=document.getElementById('rvName').value||'Your Name';
+  document.getElementById('pvRole').textContent=document.getElementById('rvRole').value||'Your Role';
+  document.getElementById('pvContact').textContent=(document.getElementById('rvEmail').value||'email@example.com')+' · '+(document.getElementById('rvPhone').value||'+91 00000 00000')+' · Location, India';
+  document.getElementById('pvSkills').textContent=document.getElementById('rvSkills').value.replace(/,\s*/g,' · ');
+  const exp=document.getElementById('rvExp').value;
+  document.getElementById('pvExp').innerHTML=exp.split('.').filter(s=>s.trim()).map(s=>'• '+s.trim()).join('<br>');
+  document.getElementById('pvEdu').textContent=document.getElementById('rvEdu').value;
+}
+
+/* ══════════════════════════════════════════
+   AI CHAT
+══════════════════════════════════════════ */
+const CHAT_REPLIES=[
+  'Got it! Based on your profile (AI Engineering score: 82%, Global Rank: #142), I\'d strongly recommend applying. I\'ll draft a tailored cover letter and update your resume highlights. Want me to also prep 10 likely interview questions for this specific company?',
+  'Great question! I analyzed 500+ similar profiles and the average salary for this role in your location is $175K–$195K. With your LLM expertise and global rank, you should target the higher end. I\'d recommend starting negotiations at $210K.',
+  'I found 3 highly relevant opportunities matching that criteria. The top one is a 97% match — Senior AI Engineer at OpenCore Systems. Applying now would give you first-mover advantage since it was posted only 2 hours ago.',
+  'Your global rank just improved to #138! Recent activity in your profile and 2 new GitHub contributions pushed you up 4 places. Want me to generate a shareable rank card you can post on LinkedIn?',
+  'Based on your skill gap analysis, learning Kubernetes would be the highest-ROI move right now — it appears in 73% of your top-matched job requirements and would boost your profile visibility by an estimated 34%.',
+];
+let chatIdx=0;
+function sendChat(){
+  const inp=document.getElementById('chatInp'),val=inp.value.trim();
+  if(!val)return;
+  const body=document.getElementById('chatBody');
+  body.innerHTML+=`<div class="msg-user"><div class="msg-user-text">${val.replace(/</g,'&lt;')}</div></div>`;
+  inp.value='';
+  const tid='t'+Date.now();
+  body.innerHTML+=`<div class="msg-ai" id="${tid}"><div class="msg-ai-av">VA</div><div class="msg-ai-text"><span class="typing-dots"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></span></div></div>`;
+  body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    const el=document.getElementById(tid);
+    if(el)el.querySelector('.msg-ai-text').textContent=CHAT_REPLIES[chatIdx%CHAT_REPLIES.length];
+    chatIdx++;
+    body.scrollTop=body.scrollHeight;
+  },900);
+}
+document.getElementById('chatInp').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+
+/* ══════════════════════════════════════════
+   INTERVIEW SIMULATOR
+══════════════════════════════════════════ */
+const HR_QUESTIONS=[
+  {stage:'Introduction',idx:0,q:'Welcome! I\'m Sarah, Senior HR Manager at OneVerse AI. Thanks for making time today. Could you start by telling me about yourself — your background and what brings you here?',hints:['Mention education + key experience','Share a notable achievement','End with why this role excites you']},
+  {stage:'Motivation',idx:1,q:'What specifically attracted you to OneVerse AI? There are many companies in this space — what made you want to apply here in particular?',hints:['Show you\'ve researched the company','Connect to your personal values','Be specific, not generic']},
+  {stage:'Motivation',idx:1,q:'Where do you see yourself professionally in 3–5 years, and how does this role fit into that vision?',hints:['Show ambition but be realistic','Tie goals to the role','Show you plan to grow here']},
+  {stage:'Behavioral',idx:2,q:'Tell me about a significant challenge you faced at work. How did you handle it and what did you learn?',hints:['Use STAR method (Situation, Task, Action, Result)','Be honest — challenges are expected','Emphasize what you learned']},
+  {stage:'Behavioral',idx:2,q:'Describe a situation where you had to work with a difficult teammate or stakeholder. How did you manage that relationship?',hints:['Focus on your actions, not blame','Show empathy and professionalism','End with a positive outcome']},
+  {stage:'Behavioral',idx:2,q:'Can you share an example of managing multiple high-priority tasks under a tight deadline?',hints:['Show a clear decision-making framework','Mention tools or methods you used','Quantify the outcome if possible']},
+  {stage:'Culture & Values',idx:3,q:'OneVerse AI moves very fast — priorities shift week to week. How do you handle ambiguity and rapid change? Give me a concrete example.',hints:['Show adaptability with a real story','Mention how you stay grounded','Highlight your communication in uncertainty']},
+  {stage:'Closing',idx:3,q:'You\'ve done really well today! Is there anything about you we haven\'t covered? And do you have any questions for me?',hints:['Add something genuinely unique','Prepare 1–2 thoughtful questions','Express enthusiasm for next steps']},
+];
+const TECH_QUESTIONS=[
+  {stage:'Warm-up',idx:0,q:'Let\'s start with a warm-up. Can you explain the difference between a process and a thread, and when would you choose one over the other?',hints:['Cover memory isolation vs sharing','Mention performance tradeoffs','Give a real use-case example']},
+  {stage:'DSA',idx:1,q:'Classic one: given an array of integers, find two numbers that add up to a target sum. What\'s your approach and what\'s the optimal solution?',hints:['Start with brute force O(n²)','Optimize with hash map to O(n)','Discuss space-time tradeoffs']},
+  {stage:'DSA',idx:1,q:'Explain how a hash map works internally, including collision resolution strategies.',hints:['Cover hash function basics','Explain separate chaining vs open addressing','Mention load factor and rehashing']},
+  {stage:'System Design',idx:2,q:'Design a URL shortener like bit.ly. Walk me through your architecture decisions.',hints:['Cover the core encode/decode flow','Discuss database choice and schema','Address scale: 100M URLs, 10B redirects/day']},
+  {stage:'System Design',idx:2,q:'How would you design the backend for a real-time collaborative document editor like Google Docs?',hints:['Mention operational transformation or CRDTs','Cover WebSocket infrastructure','Discuss conflict resolution strategies']},
+  {stage:'ML/AI',idx:2,q:'Explain the attention mechanism in transformers. Why was it such a breakthrough for NLP?',hints:['Explain query, key, value matrices','Cover why it solves the RNN bottleneck','Mention multi-head attention benefits']},
+  {stage:'Architecture',idx:3,q:'What are the tradeoffs between SQL and NoSQL databases? When would you choose each?',hints:['Cover ACID vs BASE properties','Give concrete use-case examples for each','Mention consistency vs availability tradeoffs']},
+  {stage:'Closing',idx:3,q:'Great session! One last question: what\'s the most interesting technical problem you\'ve worked on and why?',hints:['Choose something genuinely interesting','Show your problem-solving depth','Connect it to the role\'s tech stack']},
+];
+const FEEDBACK_BANK=[
+  {score:'Excellent',cls:'score-ex',strength:'Strong, structured answer with clear specifics. Communication is confident and memorable.',tip:'Consider adding one quantified metric to make the impact even more tangible.'},
+  {score:'Good',cls:'score-good',strength:'Solid response with relevant content. Good self-awareness and communication.',tip:'Try to be more specific — concrete details and numbers make answers significantly more compelling.'},
+  {score:'Excellent',cls:'score-ex',strength:'Excellent alignment between your answer and what the role requires. Natural, authentic delivery.',tip:'Pause briefly before answering complex questions — it signals thoughtfulness rather than nerves.'},
+  {score:'Good',cls:'score-good',strength:'Good use of a real situation. The structure came through clearly, especially the Result.',tip:'Spend more time on the Action phase — what specifically *you* did (not the team) is what interviewers want.'},
+  {score:'Excellent',cls:'score-ex',strength:'Impressive emotional intelligence. Handling conflict with empathy while delivering results is exactly what senior roles demand.',tip:'Mention the long-term relationship outcome — did it improve after?'},
+  {score:'Good',cls:'score-good',strength:'Clear decision-making framework and good prioritization instincts. You showed you think, not just react.',tip:'A specific tool (Notion, Jira) would make your process more concrete and credible.'},
+  {score:'Excellent',cls:'score-ex',strength:'Adaptability demonstrated convincingly with a real story. This is one of the hardest things to show in an interview.',tip:'End adaptability stories with what you\'d do differently next time — it shows meta-awareness.'},
+  {score:'Excellent',cls:'score-ex',strength:'Strong close. Your question for the interviewer showed genuine curiosity about the mission, not just logistics.',tip:'In real interviews, send a thank-you email within 2 hours referencing something specific from the conversation.'},
+];
+
+let simQ=0,simAnswers=[],simScores=[],simTimerSec=0,simType='hr',simWaiting=false;
+
+function openInterviewModal(type){
+  simType=type;
+  simQ=0;simAnswers=[];simScores=[];simTimerSec=0;simWaiting=false;
+  clearInterval(window.simTimer);
+  document.getElementById('simBody').innerHTML='';
+  document.getElementById('simHints').innerHTML='';
+  document.getElementById('simAnswer').value='';
+  document.getElementById('simAnswer').disabled=false;
+  document.getElementById('simProgress').style.width='12.5%';
+  document.getElementById('simCounter').textContent='Q 1 / 8';
+  document.getElementById('simInputRow').style.display='flex';
+  const names={hr:'Sarah Anderson — HR Manager',technical:'Raj Patel — Tech Lead',voice:'Aisha Nair — Talent Partner',system:'Marcus Chen — Engineering Director'};
+  document.getElementById('simInterviewerName').textContent=names[type]||names.hr;
+  document.getElementById('simTimer').textContent='00:00';
+  window.simTimer=setInterval(()=>{simTimerSec++;let m=Math.floor(simTimerSec/60),s=simTimerSec%60;document.getElementById('simTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);
+  openModal('interviewModal');
+  setTimeout(()=>askSimQuestion(0),400);
+}
+
+function simAddBubble(html,isAI){
+  const body=document.getElementById('simBody');
+  if(isAI) body.innerHTML+=`<div class="sim-bubble-ai"><div class="sim-ai-av">SA</div><div class="sim-ai-text">${html}</div></div>`;
+  else body.innerHTML+=`<div class="sim-bubble-user"><div class="sim-user-text">${html}</div></div>`;
+  body.scrollTop=body.scrollHeight;
+}
+
+function simTyping(){
+  const id='st'+Date.now();
+  document.getElementById('simBody').innerHTML+=`<div class="sim-bubble-ai" id="${id}"><div class="sim-ai-av">SA</div><div class="sim-ai-text"><span class="typing-dots"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></span></div></div>`;
+  document.getElementById('simBody').scrollTop=9999;
+  return id;
+}
+
+function askSimQuestion(idx){
+  if(idx>=8){showSimResults();return;}
+  const qs=simType==='technical'?TECH_QUESTIONS:HR_QUESTIONS;
+  const q=qs[idx];
+  document.getElementById('simCounter').textContent=`Q ${idx+1} / 8`;
+  document.getElementById('simProgress').style.width=((idx+1)/8*100)+'%';
+  document.getElementById('simStageLabel').textContent=`Stage ${q.idx+1} — ${q.stage}`;
+  for(let i=0;i<4;i++){const d=document.getElementById('simDot'+i);d.className='sdot'+(i<q.idx?' done':i===q.idx?' active':'');}
+  const tid=simTyping();
+  setTimeout(()=>{
+    document.getElementById(tid)?.remove();
+    simAddBubble(q.q,true);
+    document.getElementById('simHints').innerHTML=q.hints.map(h=>`<div class="hint-chip" onclick="useSimHint('${h.replace(/'/g,"\\'")}')">${h}</div>`).join('');
+    document.getElementById('simAnswer').value='';
+    document.getElementById('simAnswer').disabled=false;
+    simWaiting=false;
+  },1200);
+}
+
+function useSimHint(h){const ta=document.getElementById('simAnswer');ta.value+=(ta.value&&!ta.value.endsWith(' ')?' ':'')+h+'. ';ta.focus();}
+
+function submitSimAnswer(){
+  const val=document.getElementById('simAnswer').value.trim();
+  if(!val||simWaiting)return;
+  simWaiting=true;
+  document.getElementById('simAnswer').disabled=true;
+  document.getElementById('simHints').innerHTML='';
+  simAddBubble(val.replace(/</g,'&lt;'),false);
+  simAnswers.push(val);
+  const fb=FEEDBACK_BANK[simQ];
+  const scoreNum=fb.score==='Excellent'?Math.floor(Math.random()*8)+88:Math.floor(Math.random()*12)+72;
+  simScores.push(scoreNum);
+  const tid=simTyping();
+  setTimeout(()=>{
+    document.getElementById(tid)?.remove();
+    const body=document.getElementById('simBody');
+    body.innerHTML+=`<div class="sim-bubble-ai"><div class="sim-ai-av">SA</div><div class="sim-feedback"><div class="fb-head"><span class="fb-tag">AI Feedback</span><span class="fb-score ${fb.cls}">${fb.score} · ${scoreNum}/100</span></div><div class="fb-strength">${fb.strength}</div><div class="fb-divider"></div><div class="fb-tip">💡 ${fb.tip}</div></div></div>`;
+    body.scrollTop=9999;
+    simQ++;
+    if(simQ<8){const tid2=simTyping();setTimeout(()=>{document.getElementById(tid2)?.remove();askSimQuestion(simQ,200);},1600);}
+    else{setTimeout(showSimResults,2000);}
+  },1500);
+}
+
+function skipSimQuestion(){document.getElementById('simAnswer').value='[Skipped]';submitSimAnswer();}
+
+document.getElementById('simAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitSimAnswer();}});
+
+function showSimResults(){
+  clearInterval(window.simTimer);
+  document.getElementById('simInputRow').style.display='none';
+  document.getElementById('simHints').innerHTML='';
+  const avg=Math.round(simScores.reduce((a,b)=>a+b,0)/Math.max(simScores.length,1));
+  const grade=avg>=88?'Excellent':avg>=76?'Good':'Needs Practice';
+  const traits=[{n:'Communication',p:Math.min(98,avg+Math.floor(Math.random()*6)-2)},{n:'Self-awareness',p:Math.min(98,avg+Math.floor(Math.random()*7)-3)},{n:'Cultural fit',p:Math.min(98,avg+Math.floor(Math.random()*5))},{n:'Problem-solving',p:Math.min(98,avg-Math.floor(Math.random()*6))},{n:'Emotional intelligence',p:Math.min(98,avg+Math.floor(Math.random()*6)-2)}];
+  const tid=simTyping();
+  const body=document.getElementById('simBody');
+  setTimeout(()=>{
+    document.getElementById(tid)?.remove();
+    simAddBubble(`That's a wrap! You've completed all 8 questions — it was a real pleasure speaking with you. Overall I was impressed by your <strong>self-awareness</strong> and <strong>communication clarity</strong>. Check out your full performance report below! 🎉`,true);
+    setTimeout(()=>{
+      body.innerHTML+=`<div class="sim-results">
+        <div style="font-size:16px;font-weight:800;color:var(--white);margin-bottom:4px">Interview Complete — Full Report</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Session: ${document.getElementById('simTimer').textContent} · 8 questions answered</div>
+        <div class="results-score-grid">
+          <div class="rs-card"><div class="rs-num">${avg}<span style="font-size:14px">/100</span></div><div class="rs-label">Overall Score</div></div>
+          <div class="rs-card"><div class="rs-num" style="font-size:17px">${grade}</div><div class="rs-label">Grade</div></div>
+          <div class="rs-card"><div class="rs-num">${simScores.filter(s=>s>=88).length}/8</div><div class="rs-label">Excellent Answers</div></div>
+        </div>
+        ${traits.map(t=>`<div class="trait-row"><span class="trait-name-text">${t.n}</span><div class="trait-bar-bg"><div class="trait-bar-fill" style="width:0%" data-w="${t.p}"></div></div><span class="trait-pct">${t.p}%</span></div>`).join('')}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn btn-red" onclick="clearInterval(window.simTimer);closeModal('interviewModal');openInterviewModal('${simType}')">Retry →</button>
+          <button class="btn btn-ghost" onclick="clearInterval(window.simTimer);closeModal('interviewModal');openInterviewModal(simType==='hr'?'technical':'hr')">Try ${simType==='hr'?'Technical':'HR'} Interview →</button>
+        </div>
+      </div>`;
+      body.scrollTop=9999;
+      setTimeout(()=>body.querySelectorAll('.trait-bar-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120)),300);
+    },1200);
+  },1400);
+}
+</script>
+</body>
+</html>
